@@ -1,0 +1,78 @@
+{
+ "run_at": "2026-10-15T16:16:27.010148",
+ "model": "qwen3-vl:8b",
+ "results": [
+  {
+   "schema": "six-field (mixed enum)",
+   "instructed": "false",
+   "output": "{\"incident\": false}"
+  },
+  {
+   "schema": "six-field (mixed enum)",
+   "instructed": "true",
+   "output": "{\"incident\": true}"
+  },
+  {
+   "schema": "six-field (mixed enum)",
+   "instructed": "not_visible",
+   "output": "{\"incident\": \"not_visible\"}"
+  },
+  {
+   "schema": "all-string control",
+   "instructed": "false",
+   "output": "{\"incident\": \"false\"}"
+  },
+  {
+   "schema": "all-string control",
+   "instructed": "true",
+   "output": "{\"incident\": \"true\"}"
+  },
+  {
+   "schema": "all-string control",
+   "instructed": "not_visible",
+   "output": "{\"incident\": \"not_visible\"}"
+  }
+ ],
+ "models": {
+  "minicpm-v:8b": {
+   "digest": "c92bfad0120556eda311984f1ac2f0d0a589b8d68c4053c13486b526276aa205",
+   "family": "qwen2",
+   "families": [
+    "qwen2",
+    "clip"
+   ],
+   "parameter_size": "7.6B",
+   "quantization": "Q4_0",
+   "servers": [
+    "11500",
+    "11434"
+   ]
+  },
+  "gemma3:12b": {
+   "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+   "family": "gemma3",
+   "families": [
+    "gemma3"
+   ],
+   "parameter_size": "12.2B",
+   "quantization": "Q4_K_M",
+   "servers": [
+    "11500",
+    "11434"
+   ]
+  },
+  "qwen3-vl:8b": {
+   "digest": "901cae73216286ea8c5aba8b46d307ff7188f737285ec500c795a12f05225d28",
+   "family": "qwen3vl",
+   "families": [
+    "qwen3vl"
+   ],
+   "parameter_size": "8.8B",
+   "quantization": "Q4_K_M",
+   "servers": [
+    "11500",
+    "11434"
+   ]
+  }
+ }
+}

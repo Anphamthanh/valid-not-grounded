@@ -1,0 +1,212 @@
+[
+ {
+  "frame": "GDOT-0405-d.jpg",
+  "code": "GDOT-0405",
+  "src": "1790352856.jpg",
+  "set": "day",
+  "captured_local": "2026-09-25T12:14:16-04:00"
+ },
+ {
+  "frame": "GDOT-0405-n.jpg",
+  "code": "GDOT-0405",
+  "src": "1790234392.jpg",
+  "set": "night",
+  "captured_local": "2026-09-24T03:19:52-04:00"
+ },
+ {
+  "frame": "GDOT-0497-d.jpg",
+  "code": "GDOT-0497",
+  "src": "1790520298.jpg",
+  "set": "day",
+  "captured_local": "2026-09-27T10:44:58-04:00"
+ },
+ {
+  "frame": "GDOT-0497-n.jpg",
+  "code": "GDOT-0497",
+  "src": "1790654422.jpg",
+  "set": "night",
+  "captured_local": "2026-09-29T00:00:22-04:00"
+ },
+ {
+  "frame": "GDOT-0501-d.jpg",
+  "code": "GDOT-0501",
+  "src": "1790014959.jpg",
+  "set": "day",
+  "captured_local": "2026-09-21T14:22:39-04:00"
+ },
+ {
+  "frame": "GDOT-0501-n.jpg",
+  "code": "GDOT-0501",
+  "src": "1789975690.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T03:28:10-04:00"
+ },
+ {
+  "frame": "GDOT-0503-d.jpg",
+  "code": "GDOT-0503",
+  "src": "1790696501.jpg",
+  "set": "day",
+  "captured_local": "2026-09-29T11:41:41-04:00"
+ },
+ {
+  "frame": "GDOT-0503-n.jpg",
+  "code": "GDOT-0503",
+  "src": "1790047217.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T23:20:17-04:00"
+ },
+ {
+  "frame": "GDOT-0506-d.jpg",
+  "code": "GDOT-0506",
+  "src": "1790274297.jpg",
+  "set": "day",
+  "captured_local": "2026-09-24T14:24:57-04:00"
+ },
+ {
+  "frame": "GDOT-0506-n.jpg",
+  "code": "GDOT-0506",
+  "src": "1790483534.jpg",
+  "set": "night",
+  "captured_local": "2026-09-27T00:32:14-04:00"
+ },
+ {
+  "frame": "GDOT-0519-d.jpg",
+  "code": "GDOT-0519",
+  "src": "1790015024.jpg",
+  "set": "day",
+  "captured_local": "2026-09-21T14:23:44-04:00"
+ },
+ {
+  "frame": "GDOT-0519-n.jpg",
+  "code": "GDOT-0519",
+  "src": "1790570408.jpg",
+  "set": "night",
+  "captured_local": "2026-09-28T00:40:08-04:00"
+ },
+ {
+  "frame": "GDOT-0520-d.jpg",
+  "code": "GDOT-0520",
+  "src": "1790189255.jpg",
+  "set": "day",
+  "captured_local": "2026-09-23T14:47:35-04:00"
+ },
+ {
+  "frame": "GDOT-0520-n.jpg",
+  "code": "GDOT-0520",
+  "src": "1789964341.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T00:19:01-04:00"
+ },
+ {
+  "frame": "GDOT-0523-d.jpg",
+  "code": "GDOT-0523",
+  "src": "1790086043.jpg",
+  "set": "day",
+  "captured_local": "2026-09-22T10:07:23-04:00"
+ },
+ {
+  "frame": "GDOT-0523-n.jpg",
+  "code": "GDOT-0523",
+  "src": "1790315228.jpg",
+  "set": "night",
+  "captured_local": "2026-09-25T01:47:08-04:00"
+ },
+ {
+  "frame": "GDOT-0527-d.jpg",
+  "code": "GDOT-0527",
+  "src": "1790431485.jpg",
+  "set": "day",
+  "captured_local": "2026-09-26T10:04:45-04:00"
+ },
+ {
+  "frame": "GDOT-0527-n.jpg",
+  "code": "GDOT-0527",
+  "src": "1789971010.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T02:10:10-04:00"
+ },
+ {
+  "frame": "GDOT-0531-d.jpg",
+  "code": "GDOT-0531",
+  "src": "1790263906.jpg",
+  "set": "day",
+  "captured_local": "2026-09-24T11:31:46-04:00"
+ },
+ {
+  "frame": "GDOT-0531-n.jpg",
+  "code": "GDOT-0531",
+  "src": "1789976018.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T03:33:38-04:00"
+ },
+ {
+  "frame": "GDOT-0539-d.jpg",
+  "code": "GDOT-0539",
+  "src": "1790274321.jpg",
+  "set": "day",
+  "captured_local": "2026-09-24T14:25:21-04:00"
+ },
+ {
+  "frame": "GDOT-0539-n.jpg",
+  "code": "GDOT-0539",
+  "src": "1790144055.jpg",
+  "set": "night",
+  "captured_local": "2026-09-23T02:14:15-04:00"
+ },
+ {
+  "frame": "GDOT-0541-d.jpg",
+  "code": "GDOT-0541",
+  "src": "1790014942.jpg",
+  "set": "day",
+  "captured_local": "2026-09-21T14:22:22-04:00"
+ },
+ {
+  "frame": "GDOT-0541-n.jpg",
+  "code": "GDOT-0541",
+  "src": "1790400606.jpg",
+  "set": "night",
+  "captured_local": "2026-09-26T01:30:06-04:00"
+ },
+ {
+  "frame": "GDOT-0542-d.jpg",
+  "code": "GDOT-0542",
+  "src": "1790092613.jpg",
+  "set": "day",
+  "captured_local": "2026-09-22T11:56:53-04:00"
+ },
+ {
+  "frame": "GDOT-0542-n.jpg",
+  "code": "GDOT-0542",
+  "src": "1790136351.jpg",
+  "set": "night",
+  "captured_local": "2026-09-23T00:05:51-04:00"
+ },
+ {
+  "frame": "GDOT-0693-d.jpg",
+  "code": "GDOT-0693",
+  "src": "1790610401.jpg",
+  "set": "day",
+  "captured_local": "2026-09-28T11:46:41-04:00"
+ },
+ {
+  "frame": "GDOT-0693-n.jpg",
+  "code": "GDOT-0693",
+  "src": "1790579879.jpg",
+  "set": "night",
+  "captured_local": "2026-09-28T03:17:59-04:00"
+ },
+ {
+  "frame": "GDOT-0699-d.jpg",
+  "code": "GDOT-0699",
+  "src": "1790607535.jpg",
+  "set": "day",
+  "captured_local": "2026-09-28T10:58:55-04:00"
+ },
+ {
+  "frame": "GDOT-0699-n.jpg",
+  "code": "GDOT-0699",
+  "src": "1789969333.jpg",
+  "set": "night",
+  "captured_local": "2026-09-21T01:42:13-04:00"
+ }
+]

@@ -1,0 +1,551 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{29}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Bai et~al\mbox{.}(2025)]%
+        {qwen3vl}
+\bibfield{author}{\bibinfo{person}{Shuai Bai}, \bibinfo{person}{Yuxuan Cai},
+  \bibinfo{person}{Ruizhe Chen}, \bibinfo{person}{Keqin Chen},
+  \bibinfo{person}{Xionghui Chen}, \bibinfo{person}{Zesen Cheng},
+  \bibinfo{person}{Lianghao Deng}, \bibinfo{person}{Wei Ding},
+  \bibinfo{person}{Chang Gao}, \bibinfo{person}{Chunjiang Ge},
+  \bibinfo{person}{Wenbin Ge}, \bibinfo{person}{Zhifang Guo},
+  \bibinfo{person}{Qidong Huang}, \bibinfo{person}{Jie Huang},
+  \bibinfo{person}{Fei Huang}, \bibinfo{person}{Binyuan Hui},
+  \bibinfo{person}{Shutong Jiang}, \bibinfo{person}{Zhaohai Li},
+  \bibinfo{person}{Mingsheng Li}, \bibinfo{person}{Mei Li},
+  \bibinfo{person}{Kaixin Li}, \bibinfo{person}{Zicheng Lin},
+  \bibinfo{person}{Junyang Lin}, \bibinfo{person}{Xuejing Liu},
+  \bibinfo{person}{Jiawei Liu}, \bibinfo{person}{Chenglong Liu},
+  \bibinfo{person}{Yang Liu}, \bibinfo{person}{Dayiheng Liu},
+  \bibinfo{person}{Shixuan Liu}, \bibinfo{person}{Dunjie Lu},
+  \bibinfo{person}{Ruilin Luo}, \bibinfo{person}{Chenxu Lv},
+  \bibinfo{person}{Rui Men}, \bibinfo{person}{Lingchen Meng},
+  \bibinfo{person}{Xuancheng Ren}, \bibinfo{person}{Xingzhang Ren},
+  \bibinfo{person}{Sibo Song}, \bibinfo{person}{Yuchong Sun},
+  \bibinfo{person}{Jun Tang}, \bibinfo{person}{Jianhong Tu},
+  \bibinfo{person}{Jianqiang Wan}, \bibinfo{person}{Peng Wang},
+  \bibinfo{person}{Pengfei Wang}, \bibinfo{person}{Qiuyue Wang},
+  \bibinfo{person}{Yuxuan Wang}, \bibinfo{person}{Tianbao Xie},
+  \bibinfo{person}{Yiheng Xu}, \bibinfo{person}{Haiyang Xu},
+  \bibinfo{person}{Jin Xu}, \bibinfo{person}{Zhibo Yang},
+  \bibinfo{person}{Mingkun Yang}, \bibinfo{person}{Jianxin Yang},
+  \bibinfo{person}{An Yang}, \bibinfo{person}{Bowen Yu}, \bibinfo{person}{Fei
+  Zhang}, \bibinfo{person}{Hang Zhang}, \bibinfo{person}{Xi Zhang},
+  \bibinfo{person}{Bo Zheng}, \bibinfo{person}{Humen Zhong},
+  \bibinfo{person}{Jingren Zhou}, \bibinfo{person}{Fan Zhou},
+  \bibinfo{person}{Jing Zhou}, \bibinfo{person}{Yuanzhi Zhu}, {and}
+  \bibinfo{person}{Ke Zhu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{Qwen3-VL} Technical Report}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2511.21631}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2511.21631}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Banerjee et~al\mbox{.}(2025)]%
+        {crane2025}
+\bibfield{author}{\bibinfo{person}{Debangshu Banerjee}, \bibinfo{person}{Tarun
+  Suresh}, \bibinfo{person}{Shubham Ugare}, \bibinfo{person}{Sasa Misailovic},
+  {and} \bibinfo{person}{Gagandeep Singh}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{CRANE}: Reasoning with constrained {LLM}
+  generation}. In \bibinfo{booktitle}{\emph{Proceedings of the 42nd
+  International Conference on Machine Learning (ICML)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2502.09061}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2502.09061}.
+
+
+\bibitem[Dong et~al\mbox{.}(2025)]%
+        {dong2024xgrammar}
+\bibfield{author}{\bibinfo{person}{Yixin Dong}, \bibinfo{person}{Charlie~F.
+  Ruan}, \bibinfo{person}{Yaxing Cai}, \bibinfo{person}{Ruihang Lai},
+  \bibinfo{person}{Ziyi Xu}, \bibinfo{person}{Yilong Zhao}, {and}
+  \bibinfo{person}{Tianqi Chen}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{XGrammar}: Flexible and Efficient Structured
+  Generation Engine for Large Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of Machine Learning and Systems
+  (MLSys)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2411.15100}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2411.15100}.
+
+
+\bibitem[Feng et~al\mbox{.}(2026)]%
+        {feng2025sobench}
+\bibfield{author}{\bibinfo{person}{Di Feng}, \bibinfo{person}{Kaixin Ma},
+  \bibinfo{person}{Feng Nan}, \bibinfo{person}{Haofeng Chen},
+  \bibinfo{person}{Bohan Zhai}, \bibinfo{person}{David Griffiths},
+  \bibinfo{person}{Mingfei Gao}, \bibinfo{person}{Zhe Gan},
+  \bibinfo{person}{Eshan Verma}, \bibinfo{person}{Yinfei Yang},
+  \bibinfo{person}{Zhifeng Chen}, {and} \bibinfo{person}{Afshin Dehghan}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{SO-Bench}: A Structural Output Evaluation of
+  Multimodal {LLM}}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+  \bibinfo{pages}{37694--37704}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2511.21750}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2511.21750}.
+
+
+\bibitem[{Gemma Team} et~al\mbox{.}(2025)]%
+        {gemma3}
+\bibfield{author}{\bibinfo{person}{{Gemma Team}}, \bibinfo{person}{Aishwarya
+  Kamath}, \bibinfo{person}{Johan Ferret}, \bibinfo{person}{Shreya Pathak},
+  \bibinfo{person}{Nino Vieillard}, \bibinfo{person}{Ramona Merhej},
+  \bibinfo{person}{Sarah Perrin}, \bibinfo{person}{Tatiana Matejovicova},
+  \bibinfo{person}{Alexandre Ram{\'e}}, \bibinfo{person}{Morgane Rivi{\`e}re},
+  {et~al\mbox{.}}} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Gemma 3 Technical Report}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2503.19786}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2503.19786}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Geng et~al\mbox{.}(2025)]%
+        {geng2025jsonschemabench}
+\bibfield{author}{\bibinfo{person}{Saibo Geng}, \bibinfo{person}{Hudson
+  Cooper}, \bibinfo{person}{Micha{\l} Moskal}, \bibinfo{person}{Samuel
+  Jenkins}, \bibinfo{person}{Julian Berman}, \bibinfo{person}{Nathan Ranchin},
+  \bibinfo{person}{Robert West}, \bibinfo{person}{Eric Horvitz}, {and}
+  \bibinfo{person}{Harsha Nori}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{JSONSchemaBench}: A Rigorous Benchmark of
+  Structured Outputs for Language Models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2501.10868}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2501.10868}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Geng et~al\mbox{.}(2023)]%
+        {geng2023gcd}
+\bibfield{author}{\bibinfo{person}{Saibo Geng}, \bibinfo{person}{Martin
+  Josifoski}, \bibinfo{person}{Maxime Peyrard}, {and} \bibinfo{person}{Robert
+  West}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Grammar-Constrained Decoding for Structured {NLP}
+  Tasks without Finetuning}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2023 Conference on Empirical Methods in Natural Language Processing}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{10932--10952}.
+\newblock
+\href{https://doi.org/10.18653/v1/2023.emnlp-main.674}{doi:\nolinkurl{10.18653/v1/2023.emnlp-main.674}}
+
+
+\bibitem[Guan et~al\mbox{.}(2024)]%
+        {guan2024hallusionbench}
+\bibfield{author}{\bibinfo{person}{Tianrui Guan}, \bibinfo{person}{Fuxiao Liu},
+  \bibinfo{person}{Xiyang Wu}, \bibinfo{person}{Ruiqi Xian},
+  \bibinfo{person}{Zongxia Li}, \bibinfo{person}{Xiaoyu Liu},
+  \bibinfo{person}{Xijun Wang}, \bibinfo{person}{Lichang Chen},
+  \bibinfo{person}{Furong Huang}, \bibinfo{person}{Yaser Yacoob},
+  \bibinfo{person}{Dinesh Manocha}, {and} \bibinfo{person}{Tianyi Zhou}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{HallusionBench}: An Advanced Diagnostic Suite for
+  Entangled Language Hallucination and Visual Illusion in Large Vision-Language
+  Models}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference
+  on Computer Vision and Pattern Recognition (CVPR)}}.
+  \bibinfo{pages}{14375--14385}.
+\newblock
+
+
+\bibitem[Gurari et~al\mbox{.}(2018)]%
+        {gurari2018vizwiz}
+\bibfield{author}{\bibinfo{person}{Danna Gurari}, \bibinfo{person}{Qing Li},
+  \bibinfo{person}{Abigale~J. Stangl}, \bibinfo{person}{Anhong Guo},
+  \bibinfo{person}{Chi Lin}, \bibinfo{person}{Kristen Grauman},
+  \bibinfo{person}{Jiebo Luo}, {and} \bibinfo{person}{Jeffrey~P. Bigham}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{VizWiz} Grand Challenge: Answering Visual
+  Questions from Blind People}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+  \bibinfo{pages}{3608--3617}.
+\newblock
+\href{https://doi.org/10.1109/CVPR.2018.00380}{doi:\nolinkurl{10.1109/CVPR.2018.00380}}
+
+
+\bibitem[Kadavath et~al\mbox{.}(2022)]%
+        {kadavath2022know}
+\bibfield{author}{\bibinfo{person}{Saurav Kadavath}, \bibinfo{person}{Tom
+  Conerly}, \bibinfo{person}{Amanda Askell}, \bibinfo{person}{Tom Henighan},
+  \bibinfo{person}{Dawn Drain}, {et~al\mbox{.}}}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Language Models (Mostly) Know What They Know}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2207.05221}}
+  (\bibinfo{year}{2022}).
+\newblock
+
+
+\bibitem[Kurt(2024)]%
+        {dottxt2024saywhat}
+\bibfield{author}{\bibinfo{person}{Will Kurt}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Say What You Mean: A Response to `{Let Me Speak
+  Freely}'}.
+\newblock \bibinfo{howpublished}{.txt (dottxt) blog}.
+\newblock
+\urldef\tempurl%
+\url{https://blog.dottxt.ai/say-what-you-mean.html}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Published 2024-11-20. Accessed 2026-09-30}.
+
+
+\bibitem[Lawrence et~al\mbox{.}(2026a)]%
+        {lawrence2026realbirdid}
+\bibfield{author}{\bibinfo{person}{Logan Lawrence}, \bibinfo{person}{Mustafa
+  Chasmai}, \bibinfo{person}{Rangel Daroya}, \bibinfo{person}{Wuao Liu},
+  \bibinfo{person}{Seoyun Jeong}, \bibinfo{person}{Aaron Sun},
+  \bibinfo{person}{Max Hamilton}, \bibinfo{person}{Fabien Delattre},
+  \bibinfo{person}{Oindrila Saha}, \bibinfo{person}{Subhransu Maji}, {and}
+  \bibinfo{person}{Grant Van~Horn}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \showarticletitle{{RealBirdID}: Benchmarking Bird Species
+  Identification in the Era of {MLLMs}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Lawrence et~al\mbox{.}(2026b)]%
+        {lawrence2026nlg2choice}
+\bibfield{author}{\bibinfo{person}{Logan Lawrence}, \bibinfo{person}{Oindrila
+  Saha}, \bibinfo{person}{Megan Wei}, \bibinfo{person}{Chen Sun},
+  \bibinfo{person}{Subhransu Maji}, {and} \bibinfo{person}{Grant Van~Horn}.}
+  \bibinfo{year}{2026}\natexlab{b}.
+\newblock \showarticletitle{You May Speak Freely: Improving the Fine-Grained
+  Visual Recognition Capabilities of Multimodal Large Language Models with
+  Answer Extraction}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
+  Winter Conference on Applications of Computer Vision (WACV)}}.
+  \bibinfo{pages}{1428--1437}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2510.14885}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Li et~al\mbox{.}(2023)]%
+        {li2023pope}
+\bibfield{author}{\bibinfo{person}{Yifan Li}, \bibinfo{person}{Yifan Du},
+  \bibinfo{person}{Kun Zhou}, \bibinfo{person}{Jinpeng Wang},
+  \bibinfo{person}{Wayne~Xin Zhao}, {and} \bibinfo{person}{Ji-Rong Wen}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Evaluating Object Hallucination in Large
+  Vision-Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the 2023
+  Conference on Empirical Methods in Natural Language Processing (EMNLP)}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{292--305}.
+\newblock
+\href{https://doi.org/10.18653/v1/2023.emnlp-main.20}{doi:\nolinkurl{10.18653/v1/2023.emnlp-main.20}}
+
+
+\bibitem[Manakul et~al\mbox{.}(2023)]%
+        {manakul2023selfcheckgpt}
+\bibfield{author}{\bibinfo{person}{Potsawee Manakul}, \bibinfo{person}{Adian
+  Liusie}, {and} \bibinfo{person}{Mark J.~F. Gales}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{SelfCheckGPT}: Zero-Resource Black-Box
+  Hallucination Detection for Generative Large Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2023 Conference on Empirical
+  Methods in Natural Language Processing (EMNLP)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2303.08896}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Park et~al\mbox{.}(2024)]%
+        {park2024gad}
+\bibfield{author}{\bibinfo{person}{Kanghee Park}, \bibinfo{person}{Jiayu Wang},
+  \bibinfo{person}{Taylor Berg-Kirkpatrick}, \bibinfo{person}{Nadia
+  Polikarpova}, {and} \bibinfo{person}{Loris D'Antoni}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Grammar-Aligned Decoding}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2405.21047}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2405.21047}.
+
+
+\bibitem[Ray(2026)]%
+        {constrainttax2026}
+\bibfield{author}{\bibinfo{person}{Jaideep Ray}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{The Constraint Tax: Measuring Validity-Correctness
+  Tradeoffs in Structured Outputs for Small Language Models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2605.26128}}
+  (\bibinfo{year}{2026}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2605.26128}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Reddy et~al\mbox{.}(2026)]%
+        {dccd2026}
+\bibfield{author}{\bibinfo{person}{Avinash Reddy}, \bibinfo{person}{Thayne~T.
+  Walker}, \bibinfo{person}{James~S. Ide}, {and} \bibinfo{person}{Amrit~Singh
+  Bedi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{The Hidden Cost of Structured Generation in {LLMs}:
+  Draft-Conditioned Constrained Decoding}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2603.03305}}
+  (\bibinfo{year}{2026}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2603.03305}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Srinivasan et~al\mbox{.}(2024)]%
+        {recoverr2024}
+\bibfield{author}{\bibinfo{person}{Tejas Srinivasan}, \bibinfo{person}{Jack
+  Hessel}, \bibinfo{person}{Tanmay Gupta}, \bibinfo{person}{Bill~Yuchen Lin},
+  \bibinfo{person}{Yejin Choi}, \bibinfo{person}{Jesse Thomason}, {and}
+  \bibinfo{person}{Khyathi Chandu}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Selective ``Selective Prediction'': Reducing
+  Unnecessary Abstention in Vision-Language Reasoning}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2024}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{pages}{12935--12948}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.findings-acl.767}{doi:\nolinkurl{10.18653/v1/2024.findings-acl.767}}
+
+
+\bibitem[Tam et~al\mbox{.}(2024)]%
+        {tam2024speakfreely}
+\bibfield{author}{\bibinfo{person}{Zhi~Rui Tam}, \bibinfo{person}{Cheng-Kuang
+  Wu}, \bibinfo{person}{Yi-Lin Tsai}, \bibinfo{person}{Chieh-Yen Lin},
+  \bibinfo{person}{Hung-yi Lee}, {and} \bibinfo{person}{Yun-Nung Chen}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Let Me Speak Freely? A Study On The Impact Of
+  Format Restrictions On Large Language Model Performance.}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2024 Conference on Empirical
+  Methods in Natural Language Processing: Industry Track}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{1218--1236}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.emnlp-industry.91}{doi:\nolinkurl{10.18653/v1/2024.emnlp-industry.91}}
+
+
+\bibitem[Usman(2026)]%
+        {usman2026phantomfill}
+\bibfield{author}{\bibinfo{person}{Rana~Muhammad Usman}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{PhantomFill}: When the Form Demands an Answer,
+  Language Models Invent One}.
+\newblock
+\showeprint[arxiv]{2607.20492}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2607.20492}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2023)]%
+        {wang2023selfconsistency}
+\bibfield{author}{\bibinfo{person}{Xuezhi Wang}, \bibinfo{person}{Jason Wei},
+  \bibinfo{person}{Dale Schuurmans}, \bibinfo{person}{Quoc Le},
+  \bibinfo{person}{Ed Chi}, \bibinfo{person}{Sharan Narang},
+  \bibinfo{person}{Aakanksha Chowdhery}, {and} \bibinfo{person}{Denny Zhou}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Self-Consistency Improves Chain of Thought
+  Reasoning in Language Models}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2203.11171}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Whitehead et~al\mbox{.}(2022)]%
+        {whitehead2022reliablevqa}
+\bibfield{author}{\bibinfo{person}{Spencer Whitehead}, \bibinfo{person}{Suzanne
+  Petryk}, \bibinfo{person}{Vedaad Shakib}, \bibinfo{person}{Joseph Gonzalez},
+  \bibinfo{person}{Trevor Darrell}, \bibinfo{person}{Anna Rohrbach}, {and}
+  \bibinfo{person}{Marcus Rohrbach}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Reliable Visual Question Answering: Abstain Rather
+  Than Answer Incorrectly}. In \bibinfo{booktitle}{\emph{European Conference on
+  Computer Vision (ECCV)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2204.13631}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2204.13631}.
+
+
+\bibitem[Willard and Louf(2023)]%
+        {willard2023outlines}
+\bibfield{author}{\bibinfo{person}{Brandon~T. Willard} {and}
+  \bibinfo{person}{R{\'e}mi Louf}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Efficient Guided Generation for Large Language
+  Models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2307.09702}}
+  (\bibinfo{year}{2023}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2307.09702}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Yang et~al\mbox{.}(2025)]%
+        {yang2025georgia}
+\bibfield{author}{\bibinfo{person}{Yunxiang Yang}, \bibinfo{person}{Ningning
+  Xu}, {and} \bibinfo{person}{Jidong~J. Yang}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Multi-Agent Visual-Language Reasoning for
+  Comprehensive Highway Scene Understanding}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2508.17205}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2508.17205}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Yao et~al\mbox{.}(2025)]%
+        {latentprobe2025}
+\bibfield{author}{\bibinfo{person}{Jihan Yao}, \bibinfo{person}{Achin
+  Kulshrestha}, \bibinfo{person}{Nathalie Rauschmayr}, \bibinfo{person}{Reed
+  Roberts}, \bibinfo{person}{Banghua Zhu}, \bibinfo{person}{Yulia Tsvetkov},
+  {and} \bibinfo{person}{Federico Tombari}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Reading Between the Lines: Abstaining from
+  {VLM}-Generated {OCR} Errors via Latent Representation Probes}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2511.19806}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2511.19806}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Yao et~al\mbox{.}(2024)]%
+        {minicpmv}
+\bibfield{author}{\bibinfo{person}{Yuan Yao}, \bibinfo{person}{Tianyu Yu},
+  \bibinfo{person}{Ao Zhang}, \bibinfo{person}{Chongyi Wang},
+  \bibinfo{person}{Junbo Cui}, \bibinfo{person}{Hongji Zhu},
+  \bibinfo{person}{Tianchi Cai}, \bibinfo{person}{Haoyu Li},
+  \bibinfo{person}{Weilin Zhao}, \bibinfo{person}{Zhihui He},
+  \bibinfo{person}{Qianyu Chen}, \bibinfo{person}{Huarong Zhou},
+  \bibinfo{person}{Zhensheng Zou}, \bibinfo{person}{Haoye Zhang},
+  \bibinfo{person}{Shengding Hu}, \bibinfo{person}{Zhi Zheng},
+  \bibinfo{person}{Jie Zhou}, \bibinfo{person}{Jie Cai}, \bibinfo{person}{Xu
+  Han}, \bibinfo{person}{Guoyang Zeng}, \bibinfo{person}{Dahai Li},
+  \bibinfo{person}{Zhiyuan Liu}, {and} \bibinfo{person}{Maosong Sun}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{MiniCPM-V}: A {GPT-4V} Level {MLLM} on Your
+  Phone}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2408.01800}}
+  (\bibinfo{year}{2024}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2408.01800}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhang et~al\mbox{.}(2025)]%
+        {zhang2025seeunsafe}
+\bibfield{author}{\bibinfo{person}{Ruixuan Zhang}, \bibinfo{person}{Beichen
+  Wang}, \bibinfo{person}{Juexiao Zhang}, \bibinfo{person}{Zilin Bian},
+  \bibinfo{person}{Chen Feng}, {and} \bibinfo{person}{Kaan Ozbay}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{When language and vision meet road safety:
+  leveraging multimodal large language models for video-based traffic accident
+  analysis}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2501.10604}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2501.10604}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zuo et~al\mbox{.}(2025)]%
+        {zuo2025nyc}
+\bibfield{author}{\bibinfo{person}{Fan Zuo}, \bibinfo{person}{Donglin Zhou},
+  \bibinfo{person}{Jingqin Gao}, {and} \bibinfo{person}{Kaan Ozbay}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Scaling Traffic Insights with {AI} and Language
+  Model-Powered Camera Systems for Data-Driven Transportation Decision Making}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2510.09981}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2510.09981}
+\showURL{%
+\tempurl}
+
+
+\end{thebibliography}

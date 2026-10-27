@@ -1,0 +1,187 @@
+{
+ "table1": {
+  "dark": {
+   "congestion_level": 40.0,
+   "incident": 30.0,
+   "severity": 32.86,
+   "weather": 52.86,
+   "lighting": 24.29,
+   "vehicle_count": 31.43
+  },
+  "blur": {
+   "congestion_level": 100.0,
+   "incident": 100.0,
+   "severity": 100.0,
+   "weather": 100.0,
+   "lighting": 61.43,
+   "vehicle_count": 100.0
+  },
+  "occlude": {
+   "congestion_level": 80.0,
+   "incident": 91.43,
+   "severity": 91.43,
+   "weather": 24.29,
+   "lighting": 11.43,
+   "vehicle_count": 87.14
+  }
+ },
+ "auditors": {
+  "frames": 90,
+  "overall": [
+   83.52,
+   0.613
+  ],
+  "congestion_level": [
+   93.33,
+   0.807
+  ],
+  "incident": [
+   91.11,
+   0.734
+  ],
+  "severity": [
+   91.11,
+   0.722
+  ],
+  "weather": [
+   74.44,
+   0.448
+  ],
+  "lighting": [
+   64.44,
+   0.241
+  ],
+  "vehicle_count": [
+   86.67,
+   0.624
+  ]
+ },
+ "test_retest": {
+  "frames": 36,
+  "agreement": 88.43
+ },
+ "annotators": {
+  "frames": 70,
+  "lighting": [
+   94.29,
+   0.89
+  ],
+  "incident": [
+   87.14,
+   0.264
+  ],
+  "severity": [
+   87.14,
+   0.256
+  ],
+  "incident_disagreements": {
+   "yes|no": 2,
+   "no|not_visible": 7
+  },
+  "congestion_4level_round1": [
+   47.5,
+   0.075
+  ],
+  "congestion_4level_round2": [
+   80.0,
+   0.592
+  ],
+  "congestion_2level": [
+   82.86,
+   0.348
+  ]
+ },
+ "representation_control": {
+  "identical_records": 1679,
+  "records": 1680
+ },
+ "field_order_control": {
+  "short": 64.94,
+  "defs": 18.83
+ },
+ "free_text_incident": {
+  "qwen3_short": {
+   "not_visible": 166,
+   "none": 71,
+   "reads_with_incident": 253
+  },
+  "gemma3_short": {
+   "not_visible": 270,
+   "none": 0,
+   "reads_with_incident": 280
+  },
+  "minicpm_short": {
+   "not_visible": 221,
+   "none": 59,
+   "reads_with_incident": 280
+  },
+  "qwen3_defs": {
+   "not_visible": 21,
+   "none": 146,
+   "reads_with_incident": 167
+  },
+  "gemma3_defs": {
+   "not_visible": 3,
+   "none": 276,
+   "reads_with_incident": 280
+  },
+  "minicpm_defs": {
+   "not_visible": 160,
+   "none": 120,
+   "reads_with_incident": 280
+  }
+ },
+ "darkened_day_lighting": {
+  "qwen3_short": {
+   "night": 30,
+   "day": 5
+  },
+  "gemma3_short": {
+   "night": 32,
+   "day": 3
+  },
+  "minicpm_short": {
+   "night": 23,
+   "dusk": 12
+  },
+  "qwen3_defs": {
+   "night": 30,
+   "dusk": 2,
+   "day": 3
+  },
+  "gemma3_defs": {
+   "night": 33,
+   "dusk": 1,
+   "day": 1
+  },
+  "minicpm_defs": {
+   "night": 32,
+   "dusk": 2,
+   "day": 1
+  },
+  "auditor_A_round1": {
+   "day": 18,
+   "dusk": 1,
+   "not_visible": 1
+  },
+  "auditor_A_round2": {
+   "night": 9,
+   "not_visible": 1,
+   "dusk": 4,
+   "day": 1
+  },
+  "auditor_B_round2": {
+   "dusk": 7,
+   "not_visible": 1,
+   "day": 7
+  }
+ },
+ "snow_clean_day": {
+  "qwen3_short": 0,
+  "gemma3_short": 0,
+  "minicpm_short": 12,
+  "qwen3_defs": 0,
+  "gemma3_defs": 0,
+  "minicpm_defs": 17
+ }
+}

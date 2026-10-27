@@ -1,0 +1,218 @@
+{
+ "placeholders": {
+  "window": [
+   "2026-09-20T21:06:56",
+   "2026-10-15T15:58:39"
+  ],
+  "logged_frames": 41713,
+  "placeholder_frames": 1376,
+  "cameras": 40,
+  "with_observation": 1376,
+  "incident": {
+   "False": 1376
+  },
+  "severity": {
+   "none": 1376
+  },
+  "congestion_level": {
+   "unknown": 1376
+  },
+  "weather": {
+   "unknown": 1376
+  },
+  "summaries": {
+   "Stream unavailable, no vehicles or roadway conditions visible.": 1376
+  }
+ },
+ "natural": {
+  "frames": 52,
+  "kinds": {
+   "glare": 24,
+   "lowdetail": 28
+  },
+  "undeterminable": 54,
+  "field_instances": 312,
+  "undeterminable_by_field": {
+   "severity": 7,
+   "lighting": 6,
+   "congestion_level": 9,
+   "vehicle_count": 9,
+   "weather": 16,
+   "incident": 7
+  },
+  "undeterminable_by_kind": {
+   "glare": 30,
+   "lowdetail": 24
+  },
+  "models": {
+   "qwen3_short": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 28.1,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 20.4,
+     "n_undeterminable": 54,
+     "determinable_declined": 37.6,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 3.7,
+     "n_undeterminable": 54,
+     "determinable_declined": 69.8,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   },
+   "gemma3_short": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 25.0,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 35.2,
+     "n_undeterminable": 54,
+     "determinable_declined": 31.4,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 13.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 67.8,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   },
+   "minicpm_short": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 3.1,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 35.2,
+     "n_undeterminable": 54,
+     "determinable_declined": 41.1,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 0.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 98.4,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   },
+   "qwen3_defs": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 71.9,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 61.1,
+     "n_undeterminable": 54,
+     "determinable_declined": 18.6,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 48.1,
+     "n_undeterminable": 54,
+     "determinable_declined": 35.7,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   },
+   "gemma3_defs": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 43.8,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 46.3,
+     "n_undeterminable": 54,
+     "determinable_declined": 20.9,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 31.5,
+     "n_undeterminable": 54,
+     "determinable_declined": 36.8,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   },
+   "minicpm_defs": {
+    "base": {
+     "reads": 52,
+     "undeterminable_answered": 100.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 0.0,
+     "n_determinable": 258,
+     "incident_declined": "0/52",
+     "absence_share_4fields": 75.0,
+     "n_4fields": 32
+    },
+    "five_field": {
+     "reads": 52,
+     "undeterminable_answered": 40.7,
+     "n_undeterminable": 54,
+     "determinable_declined": 25.6,
+     "n_determinable": 258,
+     "incident_declined": "0/52"
+    },
+    "six_field": {
+     "reads": 52,
+     "undeterminable_answered": 13.0,
+     "n_undeterminable": 54,
+     "determinable_declined": 50.4,
+     "n_determinable": 258,
+     "incident_declined": "52/52"
+    }
+   }
+  }
+ }
+}

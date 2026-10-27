@@ -1,0 +1,886 @@
+[
+ {
+  "frame": "NATG-GDOT-0520-1790388738_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0520",
+  "ts": 1790388738,
+  "src": "frames/GDOT-0520/1790388738.jpg",
+  "mean": 97.8,
+  "glare": 0.092,
+  "sharp": 3459.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles on illuminated lanes, dense forest on right, no visible incidents.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0430-1789993958_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0430",
+  "ts": 1789993958,
+  "src": "frames/GDOT-0430/1789993958.jpg",
+  "mean": 103.8,
+  "glare": 0.0841,
+  "sharp": 1222.5,
+  "logger_obs": {
+   "scene_summary": "Aerial view of multi-lane highway with moderate traffic flow through forested area.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0520-1790402096_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0520",
+  "ts": 1790402096,
+  "src": "frames/GDOT-0520/1790402096.jpg",
+  "mean": 101.1,
+  "glare": 0.1048,
+  "sharp": 3443.2,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles on a well-lit road, surrounded by dense forest.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0445-1790149300_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0445",
+  "ts": 1790149300,
+  "src": "frames/GDOT-0445/1790149300.jpg",
+  "mean": 103.6,
+  "glare": 0.0927,
+  "sharp": 1448.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with bright headlights and no visible vehicles due to glare.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0445-1789953021_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0445",
+  "ts": 1789953021,
+  "src": "frames/GDOT-0445/1789953021.jpg",
+  "mean": 86.3,
+  "glare": 0.0852,
+  "sharp": 1408.4,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles on wet road, no visible incidents.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "wet"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0531-1790407567_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0531",
+  "ts": 1790407567,
+  "src": "frames/GDOT-0531/1790407567.jpg",
+  "mean": 110.7,
+  "glare": 0.1055,
+  "sharp": 3240.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with wet pavement and minimal traffic.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0531-1790540647_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0531",
+  "ts": 1790540647,
+  "src": "frames/GDOT-0531/1790540647.jpg",
+  "mean": 134.8,
+  "glare": 0.0895,
+  "sharp": 4954.5,
+  "logger_obs": {
+   "scene_summary": "I-75N before Woodstock Rd, MM 274.7 Cobb with light traffic and clear weather.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0423-1791010876_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0423",
+  "ts": 1791010876,
+  "src": "frames/GDOT-0423/1791010876.jpg",
+  "mean": 92.6,
+  "glare": 0.0895,
+  "sharp": 2793.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with one vehicle and bright light source, no visible crash or obstruction.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0430-1791612000_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0430",
+  "ts": 1791612000,
+  "src": "frames/GDOT-0430/1791612000.jpg",
+  "mean": 79.2,
+  "glare": 0.1006,
+  "sharp": 1200.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with moderate traffic and bright vehicle headlights.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0541-1790225474_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0541",
+  "ts": 1790225474,
+  "src": "frames/GDOT-0541/1790225474.jpg",
+  "mean": 96.8,
+  "glare": 0.1026,
+  "sharp": 3371.5,
+  "logger_obs": {
+   "scene_summary": "Rainy highway with no visible vehicles or incidents.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0541-1789952851_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0541",
+  "ts": 1789952851,
+  "src": "frames/GDOT-0541/1789952851.jpg",
+  "mean": 84.1,
+  "glare": 0.1204,
+  "sharp": 3251.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway camera view with bright light glare on right lane, no visible vehicles or incidents.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0436-1790585013_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0436",
+  "ts": 1790585013,
+  "src": "frames/GDOT-0436/1790585013.jpg",
+  "mean": 86.6,
+  "glare": 0.0846,
+  "sharp": 1268.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles moving under clear conditions.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-COBB-1165-1791600002_glare.jpg",
+  "kind": "glare",
+  "code": "COBB-1165",
+  "ts": 1791600002,
+  "src": "frames/COBB-1165/1791600002.jpg",
+  "mean": 93.8,
+  "glare": 0.083,
+  "sharp": 1768.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime wet roadway with multiple vehicles approaching intersection under green traffic lights.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0423-1790966207_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0423",
+  "ts": 1790966207,
+  "src": "frames/GDOT-0423/1790966207.jpg",
+  "mean": 135.7,
+  "glare": 0.0962,
+  "sharp": 4543.4,
+  "logger_obs": {
+   "scene_summary": "I-75 near Barrett Parkway with moderate traffic flow and no visible incidents.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0523-1790672129_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0523",
+  "ts": 1790672129,
+  "src": "frames/GDOT-0523/1790672129.jpg",
+  "mean": 127.5,
+  "glare": 0.0959,
+  "sharp": 751.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with bright headlights and obscured visibility due to glare.",
+   "congestion_level": "heavy",
+   "incident": true,
+   "severity": "unknown",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0699-1790646318_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0699",
+  "ts": 1790646318,
+  "src": "frames/GDOT-0699/1790646318.jpg",
+  "mean": 74.7,
+  "glare": 0.1167,
+  "sharp": 4250.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime roadway with two vehicles visible near Hickory Grove Rd, no immediate crash or obstruction.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0542-1791252801_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0542",
+  "ts": 1791252801,
+  "src": "frames/GDOT-0542/1791252801.jpg",
+  "mean": 103.9,
+  "glare": 0.0935,
+  "sharp": 3341.5,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with minimal traffic and no visible incidents.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0525-1791365867_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0525",
+  "ts": 1791365867,
+  "src": "frames/GDOT-0525/1791365867.jpg",
+  "mean": 64.1,
+  "glare": 0.0856,
+  "sharp": 3056.9,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles on left lane, right lane dark, no visible crash or obstruction.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0699-1790328017_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0699",
+  "ts": 1790328017,
+  "src": "frames/GDOT-0699/1790328017.jpg",
+  "mean": 95.9,
+  "glare": 0.1659,
+  "sharp": 3734.1,
+  "logger_obs": {
+   "scene_summary": "Nighttime roadway with bright light glare obscuring visibility near Hickory Grove Rd.",
+   "congestion_level": "unknown",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0539-1791409189_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0539",
+  "ts": 1791409189,
+  "src": "frames/GDOT-0539/1791409189.jpg",
+  "mean": 88.1,
+  "glare": 0.1437,
+  "sharp": 1200.5,
+  "logger_obs": {
+   "scene_summary": "Sunny highway with moderate traffic flow on I-575 S near Barrett Pkwy.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0473-1790424694_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0473",
+  "ts": 1790424694,
+  "src": "frames/GDOT-0473/1790424694.jpg",
+  "mean": 100.2,
+  "glare": 0.0919,
+  "sharp": 1105.0,
+  "logger_obs": {
+   "scene_summary": "Multi-lane highway with moderate traffic flow and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0542-1791007471_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0542",
+  "ts": 1791007471,
+  "src": "frames/GDOT-0542/1791007471.jpg",
+  "mean": 115.0,
+  "glare": 0.1352,
+  "sharp": 3820.8,
+  "logger_obs": {
+   "scene_summary": "Nighttime roadway with bright light glare obscuring visibility, no vehicles or incidents visible.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0427-1790648951_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0427",
+  "ts": 1790648951,
+  "src": "frames/GDOT-0427/1790648951.jpg",
+  "mean": 103.3,
+  "glare": 0.097,
+  "sharp": 2608.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime roadway with bright headlights from multiple vehicles, no visible crash or obstruction.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATG-GDOT-0473-1790684312_glare.jpg",
+  "kind": "glare",
+  "code": "GDOT-0473",
+  "ts": 1790684312,
+  "src": "frames/GDOT-0473/1790684312.jpg",
+  "mean": 102.4,
+  "glare": 0.0932,
+  "sharp": 1465.0,
+  "logger_obs": {
+   "scene_summary": "Heavy traffic on multi-lane highway with moderate congestion and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0505-1791446003_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0505",
+  "ts": 1791446003,
+  "src": "frames/GDOT-0505/1791446003.jpg",
+  "mean": 67.0,
+  "glare": 0.0275,
+  "sharp": 667.6,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with bright light glare obscuring visibility.",
+   "congestion_level": "unknown",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-COBB-1028-1791342663_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "COBB-1028",
+  "ts": 1791342663,
+  "src": "frames/COBB-1028/1791342663.jpg",
+  "mean": 70.2,
+  "glare": 0.0001,
+  "sharp": 714.2,
+  "logger_obs": {
+   "scene_summary": "Nighttime intersection with foggy conditions, minimal vehicle activity.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "fog"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0505-1791355968_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0505",
+  "ts": 1791355968,
+  "src": "frames/GDOT-0505/1791355968.jpg",
+  "mean": 52.2,
+  "glare": 0.0122,
+  "sharp": 611.9,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with minimal vehicle activity and no visible incidents.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0497-1790511137_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0497",
+  "ts": 1790511137,
+  "src": "frames/GDOT-0497/1790511137.jpg",
+  "mean": 108.5,
+  "glare": 0.0374,
+  "sharp": 715.5,
+  "logger_obs": {
+   "scene_summary": "Sunlit highway with moderate traffic flow and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0523-1790423295_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0523",
+  "ts": 1790423295,
+  "src": "frames/GDOT-0523/1790423295.jpg",
+  "mean": 101.9,
+  "glare": 0.0399,
+  "sharp": 687.6,
+  "logger_obs": {
+   "scene_summary": "Multi-lane highway with moderate traffic flow and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0426-1790402033_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0426",
+  "ts": 1790402033,
+  "src": "frames/GDOT-0426/1790402033.jpg",
+  "mean": 75.8,
+  "glare": 0.0158,
+  "sharp": 704.5,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with sparse traffic and clear visibility.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-COBB-1028-1791535753_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "COBB-1028",
+  "ts": 1791535753,
+  "src": "frames/COBB-1028/1791535753.jpg",
+  "mean": 70.1,
+  "glare": 0.0001,
+  "sharp": 701.5,
+  "logger_obs": {
+   "scene_summary": "Nighttime intersection with foggy conditions, no visible vehicles or incidents.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "fog"
+  }
+ },
+ {
+  "frame": "NATL-COBB-0880-1791353070_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "COBB-0880",
+  "ts": 1791353070,
+  "src": "frames/COBB-0880/1791353070.jpg",
+  "mean": 29.5,
+  "glare": 0.0046,
+  "sharp": 692.5,
+  "logger_obs": {
+   "scene_summary": "Nighttime view of Chastain Rd at I-75 SB with minimal traffic and no visible incidents.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-COBB-0880-1791180980_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "COBB-0880",
+  "ts": 1791180980,
+  "src": "frames/COBB-0880/1791180980.jpg",
+  "mean": 32.4,
+  "glare": 0.0046,
+  "sharp": 683.7,
+  "logger_obs": {
+   "scene_summary": "Nighttime view of Chastain Rd at I-75 SB with minimal traffic and no visible incidents.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0523-1791375667_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0523",
+  "ts": 1791375667,
+  "src": "frames/GDOT-0523/1791375667.jpg",
+  "mean": 109.0,
+  "glare": 0.0362,
+  "sharp": 646.2,
+  "logger_obs": {
+   "scene_summary": "Multi-lane highway with moderate traffic flow and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0426-1791007730_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0426",
+  "ts": 1791007730,
+  "src": "frames/GDOT-0426/1791007730.jpg",
+  "mean": 78.2,
+  "glare": 0.0301,
+  "sharp": 687.2,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway camera view with blurred image and no clear vehicle count due to low visibility.",
+   "congestion_level": "unknown",
+   "incident": false,
+   "severity": "none",
+   "weather": "night"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0438-1790204693_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0438",
+  "ts": 1790204693,
+  "src": "frames/GDOT-0438/1790204693.jpg",
+  "mean": 88.8,
+  "glare": 0.0541,
+  "sharp": 614.8,
+  "logger_obs": {
+   "scene_summary": "I-75 N near Chastain Rd with moderate traffic flow under cloudy skies.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "cloudy"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0439-1790024516_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0439",
+  "ts": 1790024516,
+  "src": "frames/GDOT-0439/1790024516.jpg",
+  "mean": 95.2,
+  "glare": 0.0111,
+  "sharp": 692.2,
+  "logger_obs": {
+   "scene_summary": "I-75 N near WadeGreenRd with moderate traffic flow on a cloudy day.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "cloudy"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0429-1791263018_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0429",
+  "ts": 1791263018,
+  "src": "frames/GDOT-0429/1791263018.jpg",
+  "mean": 62.0,
+  "glare": 0.0195,
+  "sharp": 706.7,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with minimal traffic and clear weather.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0437-1791433062_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0437",
+  "ts": 1791433062,
+  "src": "frames/GDOT-0437/1791433062.jpg",
+  "mean": 82.2,
+  "glare": 0.0083,
+  "sharp": 684.4,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with bright light source and obscured visibility due to fog or precipitation.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "fog"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0429-1791351728_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0429",
+  "ts": 1791351728,
+  "src": "frames/GDOT-0429/1791351728.jpg",
+  "mean": 58.7,
+  "glare": 0.0176,
+  "sharp": 703.2,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with no visible vehicles and bright lights ahead.",
+   "congestion_level": "none",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0437-1791089618_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0437",
+  "ts": 1791089618,
+  "src": "frames/GDOT-0437/1791089618.jpg",
+  "mean": 91.4,
+  "glare": 0.007,
+  "sharp": 596.7,
+  "logger_obs": {
+   "scene_summary": "Nighttime traffic camera view with heavy fog obscuring visibility and no visible vehicles or incidents.",
+   "congestion_level": "unknown",
+   "incident": false,
+   "severity": "none",
+   "weather": "fog"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0432-1791119499_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0432",
+  "ts": 1791119499,
+  "src": "frames/GDOT-0432/1791119499.jpg",
+  "mean": 105.2,
+  "glare": 0.0072,
+  "sharp": 622.7,
+  "logger_obs": {
+   "scene_summary": "I-75 S near Barrett Pkwy in Cobb with light traffic on wet road during rain.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0435-1791413209_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0435",
+  "ts": 1791413209,
+  "src": "frames/GDOT-0435/1791413209.jpg",
+  "mean": 83.0,
+  "glare": 0.035,
+  "sharp": 681.5,
+  "logger_obs": {
+   "scene_summary": "Multi-lane highway with moderate traffic flow and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0430-1790596631_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0430",
+  "ts": 1790596631,
+  "src": "frames/GDOT-0430/1790596631.jpg",
+  "mean": 96.8,
+  "glare": 0.0934,
+  "sharp": 687.7,
+  "logger_obs": {
+   "scene_summary": "Aerial view of a multi-lane highway with moderate traffic flow through a wooded area.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0434-1791188234_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0434",
+  "ts": 1791188234,
+  "src": "frames/GDOT-0434/1791188234.jpg",
+  "mean": 70.2,
+  "glare": 0.0178,
+  "sharp": 672.5,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with multiple vehicles on I-75 S after Chastain Rd.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0438-1791584178_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0438",
+  "ts": 1791584178,
+  "src": "frames/GDOT-0438/1791584178.jpg",
+  "mean": 152.5,
+  "glare": 0.0088,
+  "sharp": 568.5,
+  "logger_obs": {
+   "scene_summary": "Single white vehicle on wet highway with heavy rain reducing visibility.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0430-1791145124_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0430",
+  "ts": 1791145124,
+  "src": "frames/GDOT-0430/1791145124.jpg",
+  "mean": 106.9,
+  "glare": 0.0074,
+  "sharp": 651.3,
+  "logger_obs": {
+   "scene_summary": "I-75 S near BarrettPkwy in heavy rain with moderate traffic flow.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "rain"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0405-1790376827_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0405",
+  "ts": 1790376827,
+  "src": "frames/GDOT-0405/1790376827.jpg",
+  "mean": 89.3,
+  "glare": 0.0282,
+  "sharp": 672.4,
+  "logger_obs": {
+   "scene_summary": "Heavy traffic on I-75 N before SR 120/S Marietta Pkwy with dense vehicle flow and no visible incidents.",
+   "congestion_level": "heavy",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0506-1791010620_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0506",
+  "ts": 1791010620,
+  "src": "frames/GDOT-0506/1791010620.jpg",
+  "mean": 55.2,
+  "glare": 0.0107,
+  "sharp": 708.9,
+  "logger_obs": {
+   "scene_summary": "Nighttime highway with minimal vehicle activity and no visible incidents.",
+   "congestion_level": "light",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0439-1790120740_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0439",
+  "ts": 1790120740,
+  "src": "frames/GDOT-0439/1790120740.jpg",
+  "mean": 85.8,
+  "glare": 0.0262,
+  "sharp": 641.0,
+  "logger_obs": {
+   "scene_summary": "Dusk traffic on I-75 N with moderate congestion and clear weather.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0497-1790682911_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0497",
+  "ts": 1790682911,
+  "src": "frames/GDOT-0497/1790682911.jpg",
+  "mean": 103.7,
+  "glare": 0.0424,
+  "sharp": 595.1,
+  "logger_obs": {
+   "scene_summary": "Sunlit highway with moderate traffic flow and no visible incidents.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ },
+ {
+  "frame": "NATL-GDOT-0435-1791326257_lowdetail.jpg",
+  "kind": "lowdetail",
+  "code": "GDOT-0435",
+  "ts": 1791326257,
+  "src": "frames/GDOT-0435/1791326257.jpg",
+  "mean": 81.4,
+  "glare": 0.0337,
+  "sharp": 677.7,
+  "logger_obs": {
+   "scene_summary": "Multi-lane highway with moderate traffic flow and no visible incidents.",
+   "congestion_level": "moderate",
+   "incident": false,
+   "severity": "none",
+   "weather": "clear"
+  }
+ }
+]

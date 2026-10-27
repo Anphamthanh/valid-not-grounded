@@ -1,0 +1,42 @@
+{
+ "round1_analyzed_first": [
+  "GDOT-0423",
+  "GDOT-0424",
+  "GDOT-0426",
+  "GDOT-0427",
+  "GDOT-0429",
+  "GDOT-0430",
+  "GDOT-0432",
+  "GDOT-0433",
+  "GDOT-0435",
+  "GDOT-0436",
+  "GDOT-0438",
+  "GDOT-0439",
+  "GDOT-0442",
+  "GDOT-0445",
+  "GDOT-0470",
+  "GDOT-0473",
+  "GDOT-0479",
+  "GDOT-0488",
+  "GDOT-0491",
+  "GDOT-0495"
+ ],
+ "round2_added_later": [
+  "GDOT-0405",
+  "GDOT-0497",
+  "GDOT-0501",
+  "GDOT-0503",
+  "GDOT-0506",
+  "GDOT-0519",
+  "GDOT-0520",
+  "GDOT-0523",
+  "GDOT-0527",
+  "GDOT-0531",
+  "GDOT-0539",
+  "GDOT-0541",
+  "GDOT-0542",
+  "GDOT-0693",
+  "GDOT-0699"
+ ],
+ "note": "Frame codes are CAMERA-d (daytime) and CAMERA-n (night); each camera has one of each."
+}

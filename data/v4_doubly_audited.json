@@ -1,0 +1,368 @@
+{
+ "qwen3": {
+  "grammar, 5 fields": {
+   "all": [
+    20.06,
+    75.27
+   ],
+   "ex_incident": [
+    0.7,
+    84.85
+   ]
+  },
+  "grammar, 5 fields, definitions": {
+   "all": [
+    63.56,
+    40.86
+   ],
+   "ex_incident": [
+    54.74,
+    46.06
+   ]
+  },
+  "grammar": {
+   "all": [
+    0.0,
+    96.24
+   ],
+   "ex_incident": [
+    0.0,
+    95.76
+   ]
+  },
+  "grammar, definitions": {
+   "all": [
+    44.92,
+    54.3
+   ],
+   "ex_incident": [
+    55.79,
+    48.48
+   ]
+  },
+  "grammar, all-string": {
+   "all": [
+    0.0,
+    96.24
+   ],
+   "ex_incident": [
+    0.0,
+    95.76
+   ]
+  },
+  "grammar, all-string, definitions": {
+   "all": [
+    44.92,
+    54.3
+   ],
+   "ex_incident": [
+    55.79,
+    48.48
+   ]
+  },
+  "prompt, free text": {
+   "all": [
+    10.17,
+    34.41
+   ],
+   "ex_incident": [
+    10.18,
+    32.73
+   ]
+  },
+  "prompt, options listed": {
+   "all": [
+    24.01,
+    11.29
+   ],
+   "ex_incident": [
+    21.75,
+    12.12
+   ]
+  },
+  "prompt, options listed (fixed)": {
+   "all": [
+    11.86,
+    30.11
+   ],
+   "ex_incident": [
+    14.04,
+    25.45
+   ]
+  },
+  "agreement 5 of 5": {
+   "all": [
+    71.47,
+    33.87
+   ],
+   "ex_incident": [
+    70.18,
+    35.15
+   ]
+  },
+  "agreement 4 of 5": {
+   "all": [
+    82.49,
+    18.82
+   ],
+   "ex_incident": [
+    81.4,
+    18.79
+   ]
+  },
+  "visibility check": {
+   "all": [
+    3.95,
+    67.2
+   ],
+   "ex_incident": [
+    4.91,
+    63.03
+   ]
+  }
+ },
+ "gemma3": {
+  "grammar, 5 fields": {
+   "all": [
+    36.44,
+    41.94
+   ],
+   "ex_incident": [
+    21.05,
+    47.27
+   ]
+  },
+  "grammar, 5 fields, definitions": {
+   "all": [
+    57.06,
+    36.02
+   ],
+   "ex_incident": [
+    46.67,
+    40.61
+   ]
+  },
+  "grammar": {
+   "all": [
+    4.24,
+    66.67
+   ],
+   "ex_incident": [
+    5.26,
+    62.42
+   ]
+  },
+  "grammar, definitions": {
+   "all": [
+    37.85,
+    44.09
+   ],
+   "ex_incident": [
+    47.02,
+    36.97
+   ]
+  },
+  "grammar, all-string": {
+   "all": [
+    4.24,
+    66.67
+   ],
+   "ex_incident": [
+    5.26,
+    62.42
+   ]
+  },
+  "grammar, all-string, definitions": {
+   "all": [
+    37.85,
+    44.09
+   ],
+   "ex_incident": [
+    47.02,
+    36.97
+   ]
+  },
+  "prompt, free text": {
+   "all": [
+    16.95,
+    44.62
+   ],
+   "ex_incident": [
+    19.3,
+    38.79
+   ]
+  },
+  "prompt, options listed": {
+   "all": [
+    90.68,
+    5.91
+   ],
+   "ex_incident": [
+    88.42,
+    6.67
+   ]
+  },
+  "prompt, options listed (fixed)": {
+   "all": [
+    62.43,
+    19.89
+   ],
+   "ex_incident": [
+    75.79,
+    12.12
+   ]
+  },
+  "agreement 5 of 5": {
+   "all": [
+    62.15,
+    14.52
+   ],
+   "ex_incident": [
+    54.39,
+    16.36
+   ]
+  },
+  "agreement 4 of 5": {
+   "all": [
+    81.36,
+    2.69
+   ],
+   "ex_incident": [
+    77.54,
+    3.03
+   ]
+  },
+  "visibility check": {
+   "all": [
+    8.47,
+    55.38
+   ],
+   "ex_incident": [
+    8.07,
+    53.94
+   ]
+  }
+ },
+ "minicpm": {
+  "grammar, 5 fields": {
+   "all": [
+    30.51,
+    33.33
+   ],
+   "ex_incident": [
+    13.68,
+    37.58
+   ]
+  },
+  "grammar, 5 fields, definitions": {
+   "all": [
+    41.81,
+    54.84
+   ],
+   "ex_incident": [
+    27.72,
+    61.82
+   ]
+  },
+  "grammar": {
+   "all": [
+    0.0,
+    98.92
+   ],
+   "ex_incident": [
+    0.0,
+    98.79
+   ]
+  },
+  "grammar, definitions": {
+   "all": [
+    9.04,
+    73.12
+   ],
+   "ex_incident": [
+    11.23,
+    69.7
+   ]
+  },
+  "grammar, all-string": {
+   "all": [
+    0.0,
+    98.92
+   ],
+   "ex_incident": [
+    0.0,
+    98.79
+   ]
+  },
+  "grammar, all-string, definitions": {
+   "all": [
+    9.04,
+    73.12
+   ],
+   "ex_incident": [
+    11.23,
+    69.7
+   ]
+  },
+  "prompt, free text": {
+   "all": [
+    4.8,
+    51.08
+   ],
+   "ex_incident": [
+    5.26,
+    46.67
+   ]
+  },
+  "prompt, options listed": {
+   "all": [
+    58.19,
+    8.06
+   ],
+   "ex_incident": [
+    49.12,
+    9.09
+   ]
+  },
+  "prompt, options listed (fixed)": {
+   "all": [
+    10.45,
+    31.72
+   ],
+   "ex_incident": [
+    10.18,
+    33.33
+   ]
+  },
+  "agreement 5 of 5": {
+   "all": [
+    14.41,
+    59.68
+   ],
+   "ex_incident": [
+    15.79,
+    54.55
+   ]
+  },
+  "agreement 4 of 5": {
+   "all": [
+    38.98,
+    34.95
+   ],
+   "ex_incident": [
+    39.65,
+    32.12
+   ]
+  },
+  "visibility check": {
+   "all": [
+    3.39,
+    62.37
+   ],
+   "ex_incident": [
+    4.21,
+    57.58
+   ]
+  }
+ }
+}
