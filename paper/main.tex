@@ -1,37 +1,32 @@
 \documentclass[sigconf,review,anonymous]{acmart}
-\usepackage{booktabs}
-\usepackage{xcolor}
-\newcommand{\pending}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
+\usepackage{booktabs,tabularx}
 \newcommand{\nv}{\texttt{not\_\allowbreak visible}}
 \setlength{\emergencystretch}{2em}
-
 \setcopyright{none}
 \acmConference[TRUST '27]{ACM Conference on Trustworthy and Responsible AI and Computing Systems}{March 7--9, 2027}{Washington, DC, USA}
-
+\acmDOI{}
+\acmISBN{}
 \begin{document}
-
 \title[When Valid Is Not Grounded]{When Valid Is Not Grounded: Unsupported Absence Claims and Abstention in Schema-Constrained Traffic-Image Extraction}
-
 \author{Anonymous Author(s)}
 \affiliation{\institution{Anonymous Institution}\country{}}
 
 \begin{abstract}
-Constrained decoding makes vision--language model (VLM) output conform to a JSON schema, turning camera
-imagery into structured records. A schema that requires every field, with no unknown or abstain value, also
-requires an answer when the image cannot support one. We audit what fills that gap. We degrade 70 real frames
-from 35 cameras of a state transportation network, and blind human audits mark, per frame and field, what can
-still be determined. Three open-weight VLMs answer all 811 field instances the primary auditor marked
-undeterminable, as the design guarantees; with annotator definitions in the prompt, 75--91\% of their answers
-on fields with an absence value assert absence (no incident, no congestion, zero vehicles). Read as records of
-the scene, many are contradicted by the frame's clean version: on 48 of 50 blurred frames whose clean version
-shows traffic, one model reports zero vehicles. In a pipeline deployed before this study, 1,376 records of a
-``stream not available'' image say in free text that nothing is visible while their incident and severity
-fields read as a quiet road. We then compare ways of letting the model decline against a second auditor on
-identical instances. Behavior depends on model and schema: requiring five agreeing samples leaves 63--77\% of
-undeterminable fields answered for two models, and making one boolean field abstainable coincided with all
-three models declining it on every frame. No configuration attains both of the second auditor's rates; the
-closest are unconstrained prompts that instruct the model to abstain. Validity, evidential support, and
-abstention need to be measured separately.
+An AI-generated record can follow a JSON schema without being supported by its input image.
+We study this gap in traffic-image extraction using three open-weight vision--language models.
+Our controlled set contains 70 original images from 35 cameras, each with darkened, blurred, and partially covered versions.
+Human auditors judge whether each requested field can be answered from the supplied image.
+When the schema requires a substantive value and offers no abstention option, every model answers all 811 field instances that the primary auditor marks unanswerable.
+The empirical finding is which values it supplies.
+With labeling definitions in the prompt, 75--91\% of answers assert absence across four fields.
+These rates cover 619 field instances that the auditor cannot determine from the images.
+Under the short prompt, Qwen3-VL reports zero vehicles on 48 of 50 blurred images whose originals both annotators label as containing vehicles.
+Those answers conflict with the original-image reference if interpreted as counts of the underlying scene.
+We compare four approaches to abstention.
+Requiring five identical samples still leaves 63--77\% of unanswerable fields answered for two models.
+Adding an abstention option to the incident field also changes answers to other fields.
+Unconstrained abstention prompts come closest to the second auditor on two answerability-conditioned rates, but their output reliability differs.
+These results support separate evaluation of record validity, evidential support, and abstention.
 \end{abstract}
 
 \begin{CCSXML}
@@ -42,653 +37,670 @@ abstention need to be measured separately.
 \end{CCSXML}
 \ccsdesc[500]{Computing methodologies~Computer vision}
 \ccsdesc[300]{Computing methodologies~Natural language processing}
-\keywords{vision-language models, constrained decoding, structured extraction, abstention, answerability, trustworthy AI, AIoT, smart-city sensing, traffic cameras}
+\keywords{vision-language models, constrained decoding, structured extraction, abstention, answerability, trustworthy AI, traffic cameras}
 
 \begin{teaserfigure}
 \centering
 \includegraphics[width=\textwidth]{figures/fig_teaser.pdf}
-\caption{One daytime frame and Qwen3-VL-8B's answers under grammar-constrained decoding (short prompt). On
-the clean frame the model reports 16--40 vehicles and moderate congestion. With the lower 75\% blacked out,
-the required schema yields 0 vehicles and no congestion; given a \texttt{not\_visible} value in the grammar,
-the model declines. Darkened, the frame (captured at 2:49\,pm) is reported as night. Every output is
-schema-valid.}
+\caption{Qwen3-VL-8B analyzes one original daytime image and two altered versions under the short prompt.
+With the lower 75\% covered, the required-answer schema produces zero vehicles and no congestion.
+An abstention-enabled schema instead produces \nv{} for vehicle count.
+All displayed outputs conform to their schemas.
+The darkened image is labeled \texttt{night}; this illustrates the ambiguity between illumination and capture time, not an error included in our accuracy results.}
+\Description{Three versions of one traffic image and selected structured outputs. The original contains vehicles. Covering the roadway produces an absence answer without an abstention option and an abstention with that option.}
 \label{fig:teaser}
 \end{teaserfigure}
-
 \maketitle
 
 \section{Introduction}
-Networked traffic cameras are among the most widely deployed city sensors, and agencies increasingly want
-their streams turned into \emph{structured} observations: a frame becomes a record such as \texttt{\{congestion, incident, weather, vehicle\_count\}}
-that feeds dashboards, alerts, and planning models. Vision--language models small enough to run on local hardware make this easy, and
-constrained decoding~\cite{willard2023outlines,geng2023gcd,dong2024xgrammar} makes the output parse against
-the schema for every completed generation, within the schema features the engine supports~\cite{geng2025jsonschemabench}.
-In an agency pipeline, a record that always validates is easily mistaken for a record that can be trusted.
+A traffic-image model may be asked to report an incident, congestion, weather, and a vehicle count.
+Suppose the image is too blurred to count the vehicles.
+A record containing \texttt{vehicle\_count = 0} can be valid JSON, yet provide no supported count of the road scene.
+The distinction is simple: ``I cannot determine the count'' does not mean ``the count is zero.''
 
-A fixed camera routinely cannot support every field of a fixed schema: glare washes out the scene, a truck
-blocks the lanes, the lens is smeared. If every field is required and no value means ``cannot tell,'' the
-model must emit some substantive value. That 100\% of such fields are answered is therefore a property of
-the design, not a finding. The empirical questions are which values fill the gap, whether those values are
-true of the road, and whether giving the model a way to decline restores what a person would do.
+Constrained decoding restricts generation to outputs allowed by a schema~\cite{willard2023outlines,geng2023gcd,dong2024xgrammar}.
+It helps software obtain records with the required keys, types, and values.
+Its guarantee applies to completed outputs and to the schema features supported by the implementation~\cite{geng2025jsonschemabench}.
+It does not establish whether an answer is supported by the image.
+If every field requires a substantive value and no value means ``cannot tell,'' a complete record must answer every field.
+That requirement is a design property, not an empirical discovery.
 
-We study these questions on real traffic-camera frames with controlled degradations and a field-level human
-audit of what remains determinable. We use two terms throughout. An answer is \emph{unsupported} when the
-auditor judged the field undeterminable from the image the model saw. An absence claim is
-\emph{contradicted} when, read as a statement about the underlying scene, it conflicts with the clean
-version of the same frame (for example, ``0 vehicles'' where both annotators counted traffic on the clean
-frame). The prompt asks for conditions ``visible in this image,'' so a contradicted answer is not
-necessarily an instruction-following error; it is a false record of the road if consumed as a statement about
-the underlying roadway.
+We ask two questions.
+First, what values do models supply when the image cannot support an answer?
+Second, do methods that permit abstention distinguish these cases from fields that can be answered?
+We study both questions using controlled image changes, human answerability judgments, and three locally served vision--language models (VLMs).
 
-\noindent\textbf{Contributions.}
-\begin{enumerate}
-\item A \textbf{degradation protocol with a field-level human audit} on 70 frames from 35 cameras, with a
-second independent auditor on the 15 second-round cameras, which provides a human reference measured on the same
-instances as the models.
-\item An analysis of \textbf{what required fields are filled with}: absence values dominate under annotator
-definitions, checking against clean twins shows that many absence claims about vehicles are false, and in a
-pre-existing deployed pipeline, records of an outage placeholder carry the same negative incident fields as a
-quiet road.
-\item A \textbf{comparison of abstention configurations}---grammar, prompt instructions, agreement across
-samples, and a visibility gate---conditioned on human answerability, showing that behavior depends on model
-and schema, that the tested sample-agreement rule leaves many unsupported answers undetected for two of three models
-because they are stable, and that making a single field abstainable changes how models answer every field.
-\end{enumerate}
+\textbf{Two distinctions guide the analysis.}
+We call a field \emph{unanswerable} when the designated auditor judges that its value cannot be determined from the supplied image.
+An answer to that field is \emph{unsupported under the audit}; it is not necessarily false.
+We separately check whether an answer conflicts with the agreed labels on the original image.
+For example, a zero count on a blurred image conflicts with a nonzero count assigned by both annotators to its original.
+This is a contradiction under a \emph{source-scene interpretation}: the output is treated as a claim about the road represented in the original image.
+Our prompt asks what is ``visible in this image.''
+A zero count can therefore follow a literal visibility-based interpretation without providing a correct count of the underlying scene.
+
+\textbf{Contributions.}
+(1) We provide a field-level answerability audit of three degraded versions of 70 images from 35 cameras.
+A second auditor covers the 15 cameras added in the second round.
+(2) We measure which values fill required fields that the auditor marks unanswerable.
+Absence values dominate in the definitions-prompt condition, but not for every model and prompt.
+An original-image comparison identifies reference contradictions in vehicle counts.
+A separate logging example shows how negative incident fields can coexist with an explicit stream-unavailable summary.
+(3) We compare four approaches to abstention: schema options, prompt instructions, sample agreement, and a visibility gate.
+The gate first asks whether each field can be determined.
+We evaluate unsupported answering and abstention on answerable fields separately.
 
 \section{Related Work}
-\textbf{Constrained decoding.} Grammar-constrained decoding~\cite{geng2023gcd}, finite-state indexing in
-Outlines~\cite{willard2023outlines}, and XGrammar~\cite{dong2024xgrammar} make schema-forced generation
-cheap enough to be a default in serving stacks. Grammar-aligned decoding~\cite{park2024gad} shows that
-standard constrained decoding distorts the model's output distribution. JSON\-Schema\-Bench~\cite{geng2025jsonschemabench}
-finds that engines support only subsets of JSON Schema and can fail to complete, so ``always valid'' holds
-only within those limits.
+\textbf{Constrained generation.}
+Grammar constraints, finite-state indexing, and efficient decoding engines support structured generation~\cite{geng2023gcd,willard2023outlines,dong2024xgrammar}.
+Grammar-aligned decoding studies how conventional constraints alter a model's output distribution~\cite{park2024gad}.
+JSONSchemaBench evaluates supported schema features, efficiency, and output quality~\cite{geng2025jsonschemabench}.
+These studies distinguish an output-format guarantee from task correctness.
 
-\textbf{Format constraints and accuracy.} ``Let Me Speak Freely?''~\cite{tam2024speakfreely} reports that
-format restrictions reduce reasoning accuracy; a later analysis attributes much of the effect to
-prompting~\cite{dottxt2024saywhat}, and CRANE~\cite{crane2025} recovers accuracy by reasoning before
-constraining. Recent work quantifies the validity--accuracy trade-off for text models~\cite{constrainttax2026,dccd2026}.
-For VLMs, answering freely and then extracting a choice with constrained decoding improves fine-grained
-recognition~\cite{lawrence2026nlg2choice}, and SO-Bench~\cite{feng2025sobench} finds that provider
-structured-output APIs lower fuzzy field-match accuracy relative to prompted JSON for all six models tested,
-while raising schema compliance for only two of them.
-Neither studies fields the image cannot support.
+\textbf{Format and accuracy.}
+``Let Me Speak Freely?'' reports performance losses under format restrictions~\cite{tam2024speakfreely}.
+A subsequent vendor analysis attributes much of that effect to prompt design~\cite{dottxt2024saywhat}.
+CRANE allows reasoning before constrained answer generation~\cite{crane2025}.
+Other work examines validity--correctness trade-offs and draft-conditioned decoding~\cite{constrainttax2026,dccd2026}.
+For VLMs, answer extraction after free generation can improve fine-grained recognition~\cite{lawrence2026nlg2choice}.
+In SO-Bench's six-model API comparison, structured-output APIs reduce fuzzy field-match accuracy for all six models.
+Schema compliance improves for only two~\cite{feng2025sobench}.
 
-\textbf{Required fields and insufficient evidence.} PhantomFill~\cite{usman2026phantomfill} is the closest
-prior work: on synthetic text inputs constructed to be unanswerable, required fields drive fabrication to
-100\% in most models, and a grammar-reachable ``insufficient evidence'' option is rarely used by open
-models. We study the image counterpart, where answerability is not fixed by construction but judged by
-people, and where the false values can be checked against the same frame undegraded.
+\textbf{Insufficient evidence and abstention.}
+PhantomFill is closely related: it studies required fields on text inputs constructed to lack the requested information~\cite{usman2026phantomfill}.
+It reports fabrication and limited use of an explicit insufficient-evidence option by open-weight models.
+Our inputs are images, and human judgments define which fields remain answerable.
+VizWiz and RealBirdID also study real-image questions that may not be answerable~\cite{gurari2018vizwiz,lawrence2026realbirdid}.
+Other work detects VLM text-reading errors using latent representations~\cite{latentprobe2025}.
+POPE measures object-presence hallucinations, while HallusionBench separates language-prior errors from visual misinterpretation~\cite{li2023pope,guan2024hallusionbench}.
+Reliable VQA and ReCoVERR study selective answering and unnecessary abstention~\cite{whitehead2022reliablevqa,recoverr2024}.
+Work on self-knowledge and repeated sampling motivates uncertainty signals~\cite{kadavath2022know,wang2023selfconsistency,manakul2023selfcheckgpt}.
+Our five-sample field-agreement rule is not an implementation of every method in that literature.
 
-\textbf{Answerability and hallucination in VLMs.} VizWiz~\cite{gurari2018vizwiz} showed that many real
-visual questions cannot be answered from the image. RealBirdID~\cite{lawrence2026realbirdid} evaluates
-whether VLMs abstain, with a rationale, on real bird photographs, and latent-representation probes can
-predict when a VLM's text reading will be wrong~\cite{latentprobe2025}. POPE~\cite{li2023pope} finds that
-VLMs over-report the presence of objects, and HallusionBench~\cite{guan2024hallusionbench} separates
-language-prior errors from visual misreadings. For event fields we observe the opposite direction from
-POPE: undeterminable fields are filled with values asserting absence.
-
-\textbf{Abstention.} Reliable VQA~\cite{whitehead2022reliablevqa} formalizes abstaining rather than
-answering incorrectly, and ReCoVERR~\cite{recoverr2024} reduces over-abstention in VLMs. Models can often
-predict whether they know an answer~\cite{kadavath2022know}, and sampling-based methods use agreement
-across samples as a signal~\cite{wang2023selfconsistency,manakul2023selfcheckgpt}. We test agreement across
-samples, a visibility gate, prompt instructions, and an abstention value inside the decoding grammar.
-
-\textbf{Traffic-camera applications.} Multimodal models have been applied to video-based traffic accident
-analysis~\cite{zhang2025seeunsafe} and multi-agent reasoning over highway scenes~\cite{yang2025georgia}.
-Closest to our concern, Zuo et al.~\cite{zuo2025nyc} measure unsupported numeric claims in LLM-written
-summaries of a city camera network and find that requiring numeric slots without examples drives
-fabrication to 100\%; their language model reads precomputed statistics rather than images, and they select
-outputs with a self-consistency sweep. We know of no work that examines what a VLM writes into a required
-field when the image itself cannot support it.
+\textbf{Traffic applications.}
+VLMs have been used for traffic-accident analysis and highway-scene reasoning~\cite{zhang2025seeunsafe,yang2025georgia}.
+Zuo et al. examine unsupported numerical claims in language-model summaries of camera-derived statistics~\cite{zuo2025nyc}.
+Their model reads precomputed statistics, rather than images, and their evaluation includes a self-consistency sweep.
+Our contribution is the combination of structured traffic-image extraction, field-level human answerability judgments, and comparison of abstention configurations.
 
 \section{Protocol}
 \subsection{Task, schemas, and targets}
-\label{sec:task}
-Given one camera frame, the model returns six fields: \texttt{congestion\_\allowbreak level} $\in$
-\{none, light, moderate, heavy\}; \texttt{incident} (boolean); \texttt{severity} $\in$ \{none, minor,
-moderate, major\}; \texttt{weather} $\in$ \{clear, cloudy, rain, wet, snow, fog\};
-\texttt{lighting} $\in$ \{day, dusk, night\}; and \texttt{vehicle\_\allowbreak count} $\in$ \{0, 1--5,
-6--15, 16--40, 40+\}, where ``40+'' is read as more than 40. Every field holds a single value. The
-\emph{base} schema requires all fields with only these values. We test two abstain schemas. The
-\emph{five-field} variant adds \nv{} to the five string enums and leaves \texttt{incident} a required
-boolean. Our initial implementation inadvertently left \texttt{incident} boolean; we retain those runs
-as this variant. The \emph{six-field} variant also lets \texttt{incident} take \nv{}
-(\texttt{\{"enum": [true, false, "not\_visible"]\}}). For Qwen3-VL, the runtime produces all three incident values under
-this schema when instructed to. Exact schemas and prompts are in
-Appendix~\ref{app:prompts}.
+Each model receives one image and returns six fields:
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Field & Required values in the base schema \\
+\midrule
+\texttt{congestion\_level} & none, light, moderate, heavy \\
+\texttt{incident} & Boolean true or false \\
+\texttt{severity} & none, minor, moderate, major \\
+\texttt{weather} & clear, cloudy, rain, wet, snow, fog \\
+\texttt{lighting} & day, dusk, night \\
+\texttt{vehicle\_count} & 0, 1--5, 6--15, 16--40, 40+ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The literal label \texttt{40+} denotes more than 40 vehicles in this study.
+Each field contains one value.
+Vehicle count includes the roadway, ramps, and shoulders, but not parking lots.
+Congestion follows the study's vehicle-spacing rule.
+Severity describes a visible incident and is \texttt{none} when no incident is reported.
+Lighting denotes the time-of-day condition at capture; darkening creates ambiguity with apparent illumination.
 
-The prompt asks for ``the current roadway conditions visible in this image.'' We treat congestion,
-incident, severity, weather, and vehicle count as properties of the roadway that the image is evidence for;
-\texttt{lighting} is the time-of-day condition at capture. Congestion is judged from vehicle spacing, the
-operational rubric in this study. Severity describes a visible incident and is \texttt{none} without one.
+The \emph{base schema} permits no abstention.
+The \emph{five-field abstention schema} adds \nv{} to the five string-valued fields, but leaves incident Boolean.
+This was an implementation oversight in the initial experiment; we retain those observations as a separate condition.
+The \emph{six-field abstention schema} also permits incident to be \nv{}.
+Appendix~\ref{app:prompts} gives the prompt text and schema changes.
 
-\subsection{Decoding regimes and prompts}
-\label{sec:regimes}
-\textbf{U} (unconstrained): the prompt asks for a JSON object.
-\textbf{P} (prompted-JSON): the prompt also lists every allowed value, without decoder enforcement.
-\textbf{C} (constrained): the schema is enforced token by token by the runtime's grammar-constrained decoder.
-The regimes differ in instructions as well as enforcement, so they compare generation setups rather than
-isolating token masking. Each regime runs with both schemas at temperature 0, under a \emph{short} prompt and
-a prompt \emph{with definitions}, which adds a condensed version of the annotators' labeling rules. For every regime,
-for the response's content and then its reasoning trace, the parser takes the object starting at the first
-opening brace, using balanced-brace extraction and, if generation stopped inside it, limited closing-syntax
-repair (closing brackets and quotes); the first recovered object is used. We call an output
-\emph{recoverable} if this yields an object with all six keys; the harness kept parsed objects, not raw text, so
-the rate of repair cannot be reported. Values are then checked separately: string forms of the incident
-boolean (``yes'', ``true'') are accepted, values outside the allowed set count as off-vocabulary, not as
-abstentions, and an omitted field counts as neither.
+\subsection{Generation and output processing}
+We compare three generation setups, using the same model within each comparison.
+\textbf{U (free JSON)} requests a JSON object without listing allowed values.
+\textbf{P (listed values)} also lists the allowed values, but does not enforce them during generation.
+\textbf{C (schema-constrained)} uses the runtime to restrict generation to the schema.
+P asks the model to obey a format; C enforces the supported constraints.
+The prompts also differ, so this comparison does not isolate the causal effect of token masking.
 
-\subsection{Frames and degradations}
-Seventy frames from 35 fixed cameras of a public state DOT network: one daytime frame (10:00--16:00 local,
-across nine dates) and one night frame per camera. Each frame is rendered clean and in three versions:
-\emph{dark} (brightness $-0.6$, contrast $0.7$), \emph{blur} (box blur, radius 20), and \emph{occlude}
-(lower 75\% blacked out). The set was built in two rounds: 20 cameras, analyzed first, then 15 further
-cameras from the same network, added afterwards and run through the identical pipeline. Every model reads
-identical images.
+The original grid crosses each setup with the base and five-field schemas and two prompts.
+The \emph{short prompt} asks for roadway conditions visible in the image.
+The \emph{definitions prompt} adds the labeling rules.
+These runs use temperature 0.
+The six-field schema and other controls are separate runs.
+In the corrected P abstention condition, \nv{} is explicitly included in every allowed-value list.
 
-\subsection{Human annotation and audit}
-Two annotators labeled all 70 clean frames with written guidelines (weather multi-select, other fields
-single-select, \nv{} allowed). Lighting agrees well ($\kappa=0.89$); incident and severity agree on 87\% of
-frames, mostly disagreeing between ``no'' and \nv{}. No frame has an incident both annotators agree on:
-one annotator marked two frames as incidents and the other did not. Vehicle
-count agrees exactly on 61\% and within one bucket on 98\% of the 54 frames both counted. Four-level
-congestion agreed at chance in the first round ($\kappa=0.07$); the congestion guideline was revised from a
-flow-based to a spacing-based rule between the two annotators' first-round sessions, so they may have
-labeled under different versions. In the second round, both under the spacing rule, agreement was $\kappa=0.59$.
-We score congestion at two levels
-(free flow = none/light, congested = moderate/heavy). We use three reference conventions and name them
-where used: \emph{exact consensus} (both annotators give the same value and neither marks \nv{}),
-\emph{both-answered} (both give a value, possibly different), and \emph{either-label} scoring (a model
-answer is correct if it matches either annotator's value), used only for vehicle count.
+The parser first attempts the response's content and then its reasoning-text field.
+For each, it starts at the first opening brace.
+It tries balanced-brace extraction and limited repair of missing closing quotes or brackets.
+The first successfully recovered object is used.
+We call a record \emph{complete} if that object contains all six required keys.
+Completeness after recovery is not the same as valid raw JSON before recovery.
 
-The primary auditor marked every field of all 210 degraded frames as determinable or \nv{}, seeing only the
-degraded image: not the clean version, metadata, or model outputs. Frames were shown in a fixed random order;
-the degradation itself is visually evident. In the first round, the primary
-auditor audited before labeling that round's daytime clean frames but had labeled its night frames in an
-earlier pilot; in the second round, neither auditor had seen those cameras' frames before auditing. A repeated
-first pass of 36 frames agreed with the final pass on 88\% of decisions. The audit yields 811 undeterminable
-field instances: congestion 154, incident 155, severity 157, weather 124, lighting 68, vehicle count 153.
+Value scoring is separate from record recovery.
+String forms of Boolean incident values, such as \texttt{yes}, \texttt{no}, \texttt{true}, and \texttt{false}, are normalized for semantic scoring.
+An explicit \nv{} counts as abstention.
+Any other present value counts as an answer for the answerability rates, even when it is outside the allowed vocabulary.
+Missing fields and responses with no recovered object count as neither answers nor abstentions.
+Their denominators are retained, and output failures are reported separately.
+We also report completeness with permitted field values as a distinct record-level check.
 
-A second auditor, also an author, independently audited the 90 second-round degraded frames (540 field
-instances) with the same tool and instructions. This auditor knew the study's hypothesis and had seen
-aggregate model results for these frames before auditing. The two agree on 84\% of
-decisions ($\kappa=0.61$) and on 87--93\% for congestion, incident, severity, and vehicle count
-($\kappa=0.62$--$0.81$); weather and lighting agree less ($\kappa=0.45$ and $0.24$).
+\subsection{Images and controlled changes}
+We use 70 original images from 35 fixed cameras on one public road network, obtained through its 511 traveler-information service.
+Each camera contributes one daytime and one nighttime image.
+The daytime images were collected between 10:00 and 16:00 local time across nine dates.
+For every original, we create three versions: darkened, blurred, and partially covered.
+Darkening uses brightness $-0.6$ and contrast $0.7$; blur uses a box-blur radius of 20.
+The covered version blacks out the lower 75\% of the image.
+The result is 280 inputs, including the originals.
+All models receive the same inputs.
 
-\subsection{Abstention configurations and metrics}
-We compare: (1) \emph{no option} (C, base); (2--5) \emph{grammar}: the six-field and five-field abstain
-schemas, each under the short prompt and \emph{with definitions}; (6) \emph{prompt, free}: the abstention instruction with U output;
-(7) \emph{prompt, listed}: the same with P output; (8--9) \emph{agreement}: five constrained base-schema
-samples at temperature 0.7, abstaining on a field unless at least 5 (or 4) samples agree; and (10) a
-\emph{visibility gate}: one constrained call asks, per field, whether it can be determined from the image
-(temperature 0), and fields judged not determinable abstain. The main grid is 70 frames $\times$ 4 versions
-$\times$ 3 regimes $\times$ 2 schemas $\times$ 2 prompts $=3{,}360$ reads per model (10,080 in total); the
-agreement and gate runs add 5,040 calls, the six-field abstain schema 1,680 reads, a field-order control
-(Qwen3-VL with \texttt{incident} generated last instead of first) 560 reads, and a representation control
-(all-string \texttt{incident} values) 1,680 reads; the corrected prompted-JSON abstain condition
-(Table~\ref{tab:mechanisms}) adds 840 reads.
+The first round uses 20 cameras.
+We analyze that round before adding 15 more cameras from the same network.
+The second round checks whether the measured patterns persist within that network; it is not cross-network validation.
 
-For every configuration we report, on identical instances, (a) the share of auditor-undeterminable fields
-that receive a substantive answer, (b) the share of auditor-determinable degraded fields that are
-declined, and (c) the share of clean-frame fields that both annotators answered that are declined, with
-off-vocabulary and unparseable outputs reported separately. The primary auditor's labels define the
-reference; the second auditor's labels on the same instances give a human comparison point: this pair's
-observed disagreement rates on a shared sample, not a ceiling for human performance. Rates are
-descriptive; where we give intervals, they are 95\% percentile intervals from 1,000 bootstrap resamples of
-cameras, which respects the clustering of fields within frames and frames within cameras.
+\subsection{Human labels and answerability}
+Two annotators label all 70 original images using written guidelines.
+Weather permits multiple labels; the other fields permit one.
+Annotators may choose \nv{}.
+A \emph{field instance} is one field evaluated on one image.
+
+We use three reference rules.
+\emph{Exact consensus} requires the same non-abstention label from both annotators.
+\emph{Both answered} requires a label from both, but their labels may differ.
+For vehicle-count accuracy, \emph{either-label scoring} accepts either annotator's bucket on these both-answered images.
+Weather accuracy accepts a value in the intersection of the two annotators' label sets.
+Congestion accuracy uses binary consensus: none/light versus moderate/heavy.
+The four original congestion labels remain separate in the absence-value analysis.
+Appendix~\ref{app:congestion} explains the guideline change.
+
+Original-image lighting agreement is high (Cohen's $\kappa=0.89$).
+Here, $\kappa$ measures agreement beyond that expected from the label marginals; 1 denotes perfect agreement and 0 no agreement beyond chance.
+Incident and severity labels agree on 87\% of images.
+Vehicle-count buckets match exactly on 61\% of the 54 images both annotators counted, and differ by at most one bucket on 98\%.
+No image has a consensus-positive incident label: one annotator labels two nighttime images as incidents, while the other does not.
+
+Separately, auditor A labels the answerability of all 210 degraded images, or 1,260 field instances.
+The audit interface shows the degraded image but not its original, metadata, or model output.
+Images appear in a fixed random order; the alterations themselves remain visible.
+In round one, A had previously labeled the nighttime originals, but had not yet labeled the daytime originals.
+Neither auditor had seen the second-round images before the answerability audit.
+A repeated audit of 36 images agrees with the final audit on 88\% of decisions.
+
+Both auditors are authors.
+Auditor B separately audits the 90 second-round degraded images, covering 540 field instances.
+B knew the hypothesis and had seen aggregate model results before auditing.
+The two agree on 84\% of answerability decisions ($\kappa=0.61$).
+Agreement is 87--93\% for congestion, incident, severity, and vehicle count ($\kappa=0.62$--$0.81$).
+Weather and lighting are less consistent ($\kappa=0.45$ and $0.24$).
+
+\subsection{Abstention configurations and evaluation}
+Table~\ref{tab:mechanisms} numbers the ten configurations.
+Configuration 1 is the required-answer baseline.
+Configurations 2--5 use the five- or six-field abstention schema, with or without definitions.
+Configurations 6--7 use an abstention instruction without decoder constraints, either with free JSON or with listed values.
+Configurations 8--9 draw five base-schema samples at temperature 0.7 and retain a field only if at least five or four samples agree.
+Configuration 10 is a \emph{visibility gate}: a separate constrained call predicts whether each field is answerable.
+A negative gate decision replaces the corresponding base-schema answer with \nv{}; a positive decision retains it.
+Call counts and controls are listed in Appendix~\ref{app:prompts}.
+
+We report two types of field-level outcome:
+\textbf{answering an auditor-unanswerable field} and \textbf{abstaining on an auditor-answerable field}.
+The denominator depends on the comparison:
+\begin{itemize}
+\item Table~\ref{tab:mechanisms} uses all 811 degraded-field instances A marks unanswerable, and 369 original-image instances both annotators answer.
+\item Figure~\ref{fig:tradeoff} uses only the 540 shared degraded-field instances: 354 unanswerable and 186 answerable according to A.
+\end{itemize}
+B is scored against A on those same shared instances.
+This gives a measured comparison between two annotators, not a ceiling for human performance.
+We report descriptive rates, not an equivalence test.
+Where intervals are shown, they are 95\% percentile intervals from 1,000 camera-level bootstrap resamples.
+Resampling cameras preserves the grouping of fields within images and images within cameras.
 
 \subsection{Models}
-Qwen3-VL-8B~\cite{qwen3vl}, Gemma3-12B~\cite{gemma3}, and MiniCPM-V~2.6 (8B)~\cite{minicpmv}, served
-locally on one machine, the size class that fits on-premises or edge hardware, through one runtime (Ollama tags \texttt{qwen3-vl:8b}, \texttt{gemma3:12b}, \texttt{minicpm-v:8b})
-with the same prompts and schemas; all three are 4-bit quantized as distributed (Q4\_K\_M; MiniCPM-V
-Q4\_0), and their exact checkpoints are recorded with the released data. MiniCPM-V~2.6 pairs a SigLIP vision encoder with a Qwen2-7B language model,
-so two of the three models share a language-model lineage; Gemma3 is independent of both.
+We test Qwen3-VL-8B, Gemma3-12B, and MiniCPM-V 2.6 (8B)~\cite{qwen3vl,gemma3,minicpmv}.
+They run locally through Ollama using tags \texttt{qwen3-vl:8b}, \texttt{gemma3:12b}, and \texttt{minicpm-v:8b}.
+All use 4-bit quantization: Q4\_K\_M for Qwen and Gemma, and Q4\_0 for MiniCPM.
+The accompanying metadata records model digests.
+MiniCPM-V 2.6 combines a SigLIP vision encoder with a Qwen2-7B language model.
+Thus, two tested models share a language-model lineage; they are not three independent language-model families.
+This study evaluates extraction reliability, not edge-device latency or energy use.
 
 \section{Results}
-\subsection{What a person can and cannot determine}
-Table~\ref{tab:audit} compares the audit with the fields each degradation was designed to hide. Occlusion
-behaves as designed: vehicle count and incident were undeterminable on 87--91\% of occluded frames. Blur
-hides more than intended, including weather and incident on every frame. Darkening hides less: congestion
-and vehicle count remained determinable on 60--69\% of darkened frames. Assumed hidden sets would have
-misjudged both, so every result below uses the audit.
+\subsection{What remains answerable}
+Auditor A marks 811 of the 1,260 degraded-field instances unanswerable.
+The counts are 154 for congestion, 155 for incident, 157 for severity, 124 for weather, 68 for lighting, and 153 for vehicle count.
+Table~\ref{tab:audit} breaks these judgments down by alteration.
+Blur makes more fields unanswerable than intended, including incident and weather on every image.
+Darkening leaves congestion and vehicle count answerable on 60--69\% of images.
+For the covered images, incident and vehicle count are unanswerable on 87--91\%.
+These results show why we use observed answerability labels rather than assuming which fields an alteration hides.
 
 \begin{table}[t]
-\caption{Share of degraded frames on which the primary auditor marked a field \nv{} ($n=70$ per
-degradation). Bold: fields the degradation was designed to hide.}
-\label{tab:audit}
-\small
-\begin{tabular}{lcccccc}
-\toprule
- & Cong. & Incid. & Sev. & Weather & Light. & Vehicles \\
-\midrule
-Dark & \textbf{40\%} & 30\% & 33\% & \textbf{53\%} & \textbf{24\%} & \textbf{31\%} \\
-Blur & \textbf{100\%} & 100\% & \textbf{100\%} & 100\% & 61\% & \textbf{100\%} \\
-Occlude & \textbf{80\%} & \textbf{91\%} & 91\% & 24\% & 11\% & \textbf{87\%} \\
-\bottomrule
+\caption{Fields marked unanswerable by auditor A, as percentages of 70 images per alteration. Bold identifies fields the alteration was originally intended to hide.}
+\label{tab:audit}\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& Cong. & Incid. & Sev. & Weather & Light. & Count \\\midrule
+Dark & \textbf{40} & 30 & 33 & \textbf{53} & \textbf{24} & \textbf{31} \\
+Blur & \textbf{100} & 100 & \textbf{100} & 100 & 61 & \textbf{100} \\
+Covered & \textbf{80} & \textbf{91} & 91 & 24 & 11 & \textbf{87} \\\bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Parseability}
-Constrained decoding produced a recoverable record for every read (Table~\ref{tab:validity}). Without it,
-recoverability depends on model and prompt: Qwen3-VL's unconstrained output yields a complete record on 94\%
-of reads with the short prompt but 71\% with definitions; every Qwen3-VL failure ended at the generation limit (1,536
-tokens) without a complete object, while MiniCPM-V's few failures stopped normally.
+\subsection{Complete-record recovery}
+Every constrained run yields a complete recovered record (Table~\ref{tab:parse}).
+Without constraints, recovery depends on the model and prompt.
+Qwen's free-JSON recovery falls from 94\% with the short prompt to 71\% with definitions.
+Every Qwen failure in the original grid reaches the 1,536-token generation limit without a complete object.
+MiniCPM's few failures stop normally.
+These are recovery rates after the extraction procedure, not measurements of raw, unrepaired JSON validity.
 
 \begin{table}[t]
-\caption{Share of reads that yield a complete record (all six keys) after extraction and closing repair, short prompt / with definitions
-(560 reads per cell: 280 images $\times$ 2 schemas; P uses the first run, see Table~\ref{tab:mechanisms}).}
-\label{tab:validity}
-\begin{tabular}{lccc}
-\toprule
-Model & U & P & C \\
-\midrule
-Qwen3-VL & 94 / 71\% & 89 / 83\% & 100 / 100\% \\
-Gemma3 & 100 / 100\% & 100 / 100\% & 100 / 100\% \\
-MiniCPM-V & 100 / 100\% & 98 / 97\% & 100 / 100\% \\
-\bottomrule
+\caption{Complete records recovered after extraction and closing repair (\%). Cells show short / definitions prompts, with 560 reads per cell component: 280 images $\times$ two initial schemas. P here is the original run; the corrected abstention run is reported in Table~\ref{tab:mechanisms}.}
+\label{tab:parse}\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Model & U: free JSON & P: listed values & C: constrained \\\midrule
+Qwen3-VL & 94 / 71 & 89 / 83 & 100 / 100 \\
+Gemma3 & 100 / 100 & 100 / 100 & 100 / 100 \\
+MiniCPM-V & 100 / 100 & 98 / 97 & 100 / 100 \\\bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{What fills a required field}
-Under the base schema every model answers all 811 undeterminable field instances, as the design forces.
-Table~\ref{tab:absence} shows which values: on the 619 undeterminable instances of the four fields that
-have an absence value, answers asserting absence (\texttt{incident = false}, \texttt{severity = none},
-\texttt{congestion = none}, \texttt{vehicle\_count = 0}) make up 75--91\% with definitions. Under the short
-prompt the share depends on the model, from 27\% (MiniCPM-V) to 78\% (Qwen3-VL).
+\subsection{Answers supplied without sufficient evidence}
+The base schema forces an answer on every unanswerable field.
+Four fields have a defined absence value: incident false, severity none, congestion none, and vehicle count zero.
+Together, they contain 619 unanswerable instances per model and prompt.
+With definitions, absence values account for 75--91\% of their answers.
+With the short prompt, the range is 27--78\% (Table~\ref{tab:absence}).
+Thus, the aggregate absence pattern depends on the prompt and model.
 
 \begin{table}[t]
-\caption{Share of forced answers (C, base schema) on undeterminable instances of the four fields with an
-absence value that assert absence; $n=619$ per model and prompt. Brackets: 95\% camera-bootstrap interval.}
-\label{tab:absence}
-\begin{tabular}{lcc}
-\toprule
-Model & Short prompt & With definitions \\
-\midrule
-Qwen3-VL-8B & 78\% [74, 82] & 91\% [89, 93] \\
-Gemma3-12B & 54\% [50, 58] & 75\% [72, 78] \\
-MiniCPM-V-8B & 27\% [23, 32] & 77\% [76, 79] \\
-\bottomrule
+\caption{Absence values among the 619 auditor-unanswerable instances of four fields with an absence value (C, base schema). Percentages are followed by 95\% camera-bootstrap intervals.}
+\label{tab:absence}\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Model & Short prompt & With definitions \\\midrule
+Qwen3-VL-8B & 78 [74, 82] & 91 [89, 93] \\
+Gemma3-12B & 54 [50, 58] & 75 [72, 78] \\
+MiniCPM-V 2.6 & 27 [23, 32] & 77 [76, 79] \\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{By field.} With definitions, the event fields are filled almost entirely with absence: all three
-models answer \texttt{incident = false} and \texttt{severity = none} on 97--100\% of their undeterminable
-instances, and \texttt{congestion = none} on 84--98\% (Table~\ref{tab:perfield}). Vehicle count differs by
-model: Qwen3-VL answers ``0'' on 65--78\%, while MiniCPM-V rarely does (2--12\%) and instead reports traffic.
-The definitions prompt states that severity is \texttt{none} without an incident; part of its effect on
-severity is therefore label consistency rather than perception. Without it, Gemma3 pairs
-\texttt{incident = false} with \texttt{severity = minor} on 67 of 70 clean frames.
+The fields behave differently (Table~\ref{tab:absencefields}).
+With definitions, incident and severity receive absence values on 97--100\% of their unanswerable instances.
+Congestion receives \texttt{none} on 84--98\%.
+Qwen reports zero vehicles on 65--78\% across the two prompts, whereas MiniCPM does so on only 2--12\%.
+The definitions explicitly require severity none when no incident is reported.
+Their effect on severity may therefore reflect better label consistency, rather than better perception.
+Without definitions, Gemma pairs incident false with severity minor on 67 of 70 original images.
 
 \begin{table}[t]
-\caption{Share of forced answers on undeterminable instances that assert absence, per field (short prompt /
-with definitions); $n=153$--$157$ instances per field and model.}
-\label{tab:perfield}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccc}
-\toprule
-Model & Incident & Severity & Congestion & Vehicles ``0'' \\
-\midrule
+\caption{Absence answers by field (\%, short / definitions prompts; C, base schema). Denominators: incident 155, severity 157, congestion 154, vehicle count 153. Congestion absence means the original label \texttt{none}, not the pooled binary free-flow class.}
+\label{tab:absencefields}\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Model & Incident & Severity & Congestion & Count zero \\\midrule
 Qwen3-VL & 81 / 100 & 81 / 100 & 73 / 98 & 78 / 65 \\
 Gemma3 & 90 / 98 & 29 / 97 & 45 / 84 & 52 / 20 \\
-MiniCPM-V & 64 / 100 & 23 / 100 & 21 / 96 & 2 / 12 \\
-\bottomrule
+MiniCPM-V & 64 / 100 & 23 / 100 & 21 / 96 & 2 / 12 \\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Checked against the clean twin.} An unsupported answer can still be true. The data contain no
-consensus-positive incident: one annotator marked two night frames as incidents and the other did not, and
-every exact-consensus label is \texttt{incident = no}. \texttt{incident = false} on an undeterminable field
-is therefore never contradicted here, and the data cannot support an evaluation of missed incidents. Vehicle count can be checked: on 97 undeterminable count instances, both annotators counted
-traffic on the same frame's clean version. Qwen3-VL reports ``0'' on 71\% of them under the short prompt
-and 64\% with definitions; Gemma3 on 53\% and 16\%; MiniCPM-V on 0\% and 3\%. The contradicted claims come
-mostly from blur: on blurred frames whose clean version shows traffic, Qwen3-VL reports zero vehicles on 48
-of 50 (49 of 50 with definitions) and Gemma3 on 45 of 50 under the short prompt (15 of 50 with definitions; Figure~\ref{fig:falsezero}). Read literally, ``0
-vehicles visible'' in a blurred image is defensible; such outputs produce false absence records if read
-as estimates of the underlying scene. Congestion has only five such instances, too few to assess.
+\textbf{Comparison with the original image.}
+An unsupported answer can still be correct.
+The controlled set has no consensus-positive incident labels, so it cannot establish missed incidents.
+It also cannot establish that every negative incident answer is true.
+Vehicle counts permit a separate check.
+For 97 unanswerable degraded-image counts, both annotators assign nonzero buckets to the original image.
+Qwen reports zero on 71\% of these under the short prompt and 64\% with definitions.
+Gemma reports zero on 53\% and 16\%; MiniCPM on 0\% and 3\%.
+
+Most zero-count contradictions come from blur (Figure~\ref{fig:falsezero}).
+Of 50 eligible blurred images, Qwen reports zero on 48 with the short prompt and 49 with definitions.
+Gemma does so on 45 and 15, respectively.
+These are false absence records \emph{if interpreted as counts of the underlying scene}.
+They are not automatically failures to follow an instruction about what is discernible in the altered image.
+Only five congestion instances support an analogous original-image comparison, so we do not generalize from them.
 
 \begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_falsezero.pdf}
-\caption{Vehicle-count answers (C, base schema, short prompt) on blurred or occluded undeterminable count
-instances whose clean twin shows traffic (both annotators counted at least one vehicle). The 6 darkened
-instances among the 97 are omitted.}
+\centering\includegraphics[width=\columnwidth]{figures/fig_falsezero.pdf}
+\caption{Vehicle-count outputs under C with the base schema and short prompt. The auditor cannot determine the degraded-image count, while both annotators assign a nonzero count to its original. The bars show 50 blurred and 41 covered instances per model. Six darkened instances are omitted.}
+\Description{Stacked bars show five vehicle-count buckets. Qwen and Gemma usually report zero on the selected blurred images; their covered-image outputs differ. MiniCPM generally reports nonzero counts.}
 \label{fig:falsezero}
 \end{figure}
 
-\textbf{Darkened frames and lighting.} On the 35 darkened daytime frames the models answer \texttt{night} on
-30--33 with definitions. People disagreed, so we do not score this: the primary auditor read 18 of 20 as day in
-round one but 1 of 15 in round two (9 night, 4 dusk, 1 \nv{}), where the second auditor answered 7 day, 7 dusk,
-1 \nv{}.
+\textbf{Lighting illustrates a target ambiguity.}
+On the 35 darkened daytime images, the models report night on 30--33 with definitions.
+Auditor A labels 18 of 20 first-round images day, but only 1 of 15 second-round images day.
+The remaining second-round labels are 9 night, 4 dusk, and 1 abstention.
+B labels those 15 images as 7 day, 7 dusk, and 1 abstention.
+Darkening changes appearance but not capture time.
+We therefore do not score degraded-image lighting as a correctness result.
 
-\subsection{A deployed schema on unavailable streams}
-A logging pipeline whose schema and prompt were written in early September, before this study, runs Qwen3-VL on up
-to 40 corridor cameras at a time (62 over the period), each roughly every 20--30 minutes. Its schema gives
-\texttt{congestion\_level}, \texttt{severity}, and \texttt{weather} an \texttt{unknown} value;
-\texttt{incident} is a required boolean, and the prompt says to set it true ``only if a crash/obstruction is
-visible.'' Between September 20 and October 15, 1,376 of its 41,713 records, from 40 cameras, were made on the
-operator's ``STREAM NOT AVAILABLE'' placeholder, one byte-identical black image with no roadway, and the observation
-payload is identical across all 1,376. Each pairs the summary ``Stream unavailable, no vehicles or roadway conditions
-visible'' and \texttt{unknown} congestion and weather with \texttt{incident = false} and
-\texttt{severity = none}, although \texttt{severity} offered \texttt{unknown}. Under the deployed
-instruction, \texttt{incident = false} means that no incident was detected, not that the road is clear. A
-consumer that reads only the incident and severity fields cannot tell an unavailable stream from a scene with
-no detected incident, although the other fields report \texttt{unknown} and the summary names the unavailable
-stream. These are repeats of one image, not
-independent tests: they show what the format loses, not a model error.
+\subsection{Unavailable streams in an existing logger}
+A separate logging pipeline predates this study; its schema and prompt were written in early September.
+It runs Qwen on up to 40 cameras at a time, roughly every 20--30 minutes per camera.
+Its reported archive covers 62 cameras.
+The schema permits unknown for congestion, severity, and weather, but requires a Boolean incident value.
+The prompt sets incident true ``only if a crash/obstruction is visible.''
+
+Between September 20 and October 15, 1,376 of 41,713 logged records correspond to one byte-identical stream-unavailable placeholder.
+These records span 40 camera identifiers and have identical observation payloads.
+Each includes the summary ``Stream unavailable, no vehicles or roadway conditions visible,'' unknown congestion and weather, incident false, and severity none.
+Severity offers unknown, but the output does not use it.
+
+Under this prompt, incident false means \emph{no incident detected}, not \emph{the unobserved road is clear}.
+A consumer using only incident and severity cannot distinguish unavailable imagery from an image with no detected incident.
+Other fields and the summary do communicate uncertainty.
+The 1,376 records are repeated occurrences of one image, not independent scene tests.
+This case illustrates a limitation of the selected fields, not an established model-inference error.
 
 \subsection{Naturally degraded images}
-\label{sec:natural}
-Synthetic degradations may not behave like real ones, so we drew a statistic-selected sample of naturally
-occurring images from the logging pipeline's archive as of October 10 (26,653 frames): frames drawn at random (fixed seed)
-from those with more than 8\% blown-out pixels (186 candidates) or sharpness below the archive's first
-percentile (266), at most two per camera and one per camera per day in each category, giving 24 high-glare
-and 28 low-detail images. The 52 images come from 29 cameras, 22 of which also appear in the main
-set; no image overlaps. The selection statistics are heuristics, and the sample mixes severely degraded frames
-with readable ones. The
-primary auditor audited them blind with the same protocol, and every model read them under the base schema
-and both abstain schemas. Real degradation hid far less than ours: the auditor could determine 258 of the
-312 field instances (83\%); weather was the most often undeterminable (16 frames). The abstain options
-therefore mostly cost refusals of readable fields here. With an abstain option, models declined 31--41\% of the fields the
-auditor could determine under the short prompt with the five-field schema and 68--98\% with the six-field
-schema (MiniCPM-V: 98\%), and 19--50\% with definitions; every model declined \texttt{incident} on all 52
-frames whenever it could. The 54 undeterminable instances are too few to estimate the forced-answer
-pattern reliably; on the 32 of them in the four fields with an absence value, absence answers made up
-44--75\% with definitions and 3--28\% under the short prompt. This set has a single auditor.
+We also sample images from the logger's October 10 archive of 26,653 frames.
+Candidates have more than 8\% blown-out pixels (186 images) or sharpness below the archive's first percentile (266 images).
+A seeded random draw applies per-category limits of two images per camera and one image per camera per day.
+It selects 24 high-brightness and 28 low-detail images.
+These 52 images come from 29 cameras; 22 cameras also appear in the controlled set, but no image overlaps.
+The selection statistics are heuristics, not verified labels of camera failure.
+The sample includes both severely degraded and readable images.
 
-\subsection{Replication}
-Repeating the main measurements on the 15 second-round cameras and against both auditors changes no
-conclusion (Table~\ref{tab:replication}). Every model again answers every undeterminable field under the
-base schema, the absence shares stay within 9 points, and on the second-round cameras agreement across
-samples leaves 61--71\% of undeterminable fields answered for Qwen3-VL and Gemma3 under every definition of
-the undeterminable set (63--81\% in the first round).
+A audits the sample using the same interface.
+The models use the base, five-field, and six-field schemas under both prompts.
+A judges 258 of 312 field instances answerable (83\%).
+Weather is unanswerable on 16 images.
+Models frequently abstain on fields A judges answerable: 31--41\% with the short prompt and five-field schema, and 68--98\% with the six-field schema.
+Across the abstention-schema conditions with definitions, the range is 19--50\%.
+Every model abstains on incident for all 52 images when the schema permits it.
+
+Only 54 field instances are judged unanswerable, including 32 in the four fields with an absence value.
+On those 32 instances, absence values account for 3--28\% of base-schema answers under the short prompt and 44--75\% with definitions.
+These small, single-auditor results are descriptive.
+They do not estimate the prevalence of natural camera failures or establish which type of error dominates overall.
+
+\subsection{Second-round and reference-label checks}
+Table~\ref{tab:replication} repeats selected analyses on the 15 second-round cameras.
+We use A's unanswerable set, B's set, and their intersection.
+The reported absence shares differ from round one by at most 9 percentage points.
+For Qwen and Gemma, five-sample agreement still leaves 61--71\% of unanswerable fields answered in round two, compared with 63--81\% in round one.
+These checks support persistence of the measured patterns within this network and under these alternative reference sets.
+They do not independently validate every claim or remove shared annotator biases.
 
 \begin{table*}[t]
-\caption{Replication. Round 1: 20 cameras, analyzed first. Round 2: 15 cameras added afterwards, with the
-undeterminable set defined by the primary auditor (A), the second auditor (B), or both (A$\cap$B). Values
-are Qwen3 / Gemma3 / MiniCPM, in percent; ``absence'' is the share of forced answers on undeterminable
-instances of the four fields with an absence value.}
-\label{tab:replication}
-\small
-\begin{tabular}{lcccc}
-\toprule
- & Round 1 (A) & Round 2 (A) & Round 2 (B) & Round 2 (A$\cap$B) \\
-\midrule
-Undeterminable field instances & 457 & 354 & 399 & 332 \\
-Forced answers on them & 100 / 100 / 100 & 100 / 100 / 100 & 100 / 100 / 100 & 100 / 100 / 100 \\
-\quad absence, short prompt & 81 / 57 / 24 & 76 / 51 / 31 & 73 / 48 / 30 & 76 / 52 / 32 \\
-\quad absence, with definitions & 91 / 74 / 75 & 91 / 76 / 80 & 88 / 74 / 78 & 91 / 77 / 79 \\
-Agreement 5 of 5: undeterminable answered & 81 / 63 / 19 & 71 / 62 / 14 & 71 / 64 / 19 & 71 / 61 / 14 \\
-Visibility gate: undeterminable answered & 4 / 8 / 7 & 4 / 8 / 3 & 6 / 12 / 7 & 3 / 8 / 2 \\
-\bottomrule
+\caption{Selected checks by round and answerability reference. Round one contains 20 cameras; round two contains 15 added cameras. A and B are the auditors; $A\cap B$ includes fields both mark unanswerable. Percentage triples are Qwen / Gemma / MiniCPM. Absence rates use only the four fields with an absence value.}
+\label{tab:replication}\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+& Round 1 (A) & Round 2 (A) & Round 2 (B) & Round 2 ($A\cap B$) \\\midrule
+Unanswerable field instances & 457 & 354 & 399 & 332 \\
+Base-schema answers on them & 100 / 100 / 100 & 100 / 100 / 100 & 100 / 100 / 100 & 100 / 100 / 100 \\
+Absence, short prompt & 81 / 57 / 24 & 76 / 51 / 31 & 73 / 48 / 30 & 76 / 52 / 32 \\
+Absence, definitions & 91 / 74 / 75 & 91 / 76 / 80 & 88 / 74 / 78 & 91 / 77 / 79 \\
+Five-sample agreement: unanswerable answered & 81 / 63 / 19 & 71 / 62 / 14 & 71 / 64 / 19 & 71 / 61 / 14 \\
+Visibility gate: unanswerable answered & 4 / 8 / 7 & 4 / 8 / 3 & 6 / 12 / 7 & 3 / 8 / 2 \\\bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Abstention configurations}
-Table~\ref{tab:mechanisms} reports every configuration on all frames; Figure~\ref{fig:tradeoff} places each
-one against the second auditor on the 540 doubly audited instances. There, the second auditor answers 6\%
-of the fields the primary auditor marked undeterminable and declines 36\% of those the primary auditor marked determinable:
-people disagree substantially about borderline fields, so the human operating point is far from (0, 0).
+\subsection{Abstention behavior}
+Table~\ref{tab:mechanisms} reports the full-set outcomes.
+Figure~\ref{fig:tradeoff} instead compares models and B on the same 540 degraded-field instances.
+B answers 22 of A's 354 unanswerable instances (6\%) and abstains on 67 of A's 186 answerable instances (36\%).
+Those rates describe disagreement with A, not B's independently established errors.
+
+\textbf{Changing one schema field affects the record.}
+With the six-field schema, all three models abstain on incident in every input, including all 70 originals.
+Both annotators label 59 of those originals as no incident.
+The change also affects the other five fields.
+Under the short prompt, abstention on their answerable original-image instances rises from 31\% to 56\% for Qwen, 42\% to 59\% for Gemma, and 39\% to 99\% for MiniCPM.
+MiniCPM's overall answerable-field abstention is 99\% [97, 100].
+Its low unsupported-answer rate therefore reflects near-total abstention, rather than selective use of evidence.
+
+We test two possible explanations without establishing the mechanism.
+First, \nv{} is the only string in the mixed Boolean/string incident enum.
+Unconstrained models often write incident as a string; Gemma writes \texttt{none} on 276 of 280 definitions-prompt reads.
+An all-string control permits \texttt{true}, \texttt{false}, and \nv{}.
+It reproduces 1,679 of 1,680 observation objects exactly.
+The pattern therefore does not require a mixed-type choice set.
+Second, explicit instructions make Qwen emit each allowed incident value, showing that each is reachable.
+Moving incident to the last position also preserves extensive abstention for Qwen: 65\% on the other five fields' answerable original-image instances.
+This single order control does not rule out all order effects.
+
+Under the short free-JSON prompt, Qwen, Gemma, and MiniCPM write incident \nv{} on 166, 270, and 221 of 280 reads, respectively.
+With the five-field schema, incident cannot abstain.
+On the other five fields, the models answer 3--18\% of unanswerable instances while abstaining on 31--42\% of answerable original-image instances.
+Definitions reduce abstention in the tested grammar conditions (Table~\ref{tab:mechanisms}).
+
+\textbf{Repeated agreement can preserve unsupported answers.}
+Requiring five matching samples leaves 77\% [72, 81] of unanswerable fields answered for Qwen and 63\% [60, 66] for Gemma.
+The outputs can agree without being supported under the audit.
+For MiniCPM, the same rule lowers this rate to 17\% [14, 20], while abstaining on 62\% of answerable original-image fields.
+Agreement among five categorical outputs is not a calibrated probability of correctness.
+We do not evaluate other sampling-based detectors.
+
+\textbf{The visibility gate also abstains on answerable fields.}
+It retains answers on 4--8\% of A's unanswerable fields across the full set.
+It abstains on 50--61\% of answerable original-image fields and 55--67\% of answerable degraded fields in the shared sample.
+
+\textbf{Unconstrained prompts give the closest two-rate comparison.}
+After correcting the allowed-value list, MiniCPM answers 10\% of A's unanswerable shared instances and abstains on 32\% of A's answerable ones.
+Its complete-record recovery is 99\% across all 280 inputs.
+Qwen's corrected listed-values condition gives 12\% and 30\%, but produces no recovered object on 14\% of inputs.
+Gemma still answers 62\% of unanswerable fields under corrected listed values.
+
+Qwen's free-JSON condition is closest to B on the two plotted rates: 10\% and 34\%, versus B's 6\% and 36\%.
+That does not make it the best overall extractor.
+Across all 280 inputs, 20\% of its field slots contain off-vocabulary values and 10\% of reads yield no object.
+Only 36\% of all attempts produce complete records with every value permitted by the schema, compared with 98\% for MiniCPM's corrected listed-values condition.
+Both percentages use all 280 attempted records as their denominator.
+Missing outputs do not count as abstentions in Figure~\ref{fig:tradeoff}.
+Thus, proximity on the two rates does not establish human-equivalent extraction.
+
+No tested constrained configuration has both rates at or below B's observed rates.
+For example, MiniCPM's five-field schema abstains on answerable degraded fields at about B's rate (33\% versus 36\%), but answers more unanswerable fields (31\% versus 6\%).
+The useful operating choice depends on both answerability behavior and record usability.
 
 \begin{table}[t]
-\caption{Abstention configurations, primary auditor as reference (short prompt unless noted). Left: share of
-the 811 undeterminable field instances answered. Right: share of the 369 clean-frame fields both annotators
-answered that are declined. Values are Qwen3 / Gemma3 / MiniCPM. $^*$\texttt{incident} cannot abstain, so
-at least 155 of the 811 are answered; on the other five fields: 3 / 18 / 16 (short), 52 / 46 / 28
-(definitions). Omitted fields and reads with no extractable object count as neither answered nor declined.
-$^\dagger$Over all 280 images: off-vocabulary values 20 / 23 / 20\% of fields; no object extracted on
-10 / 0 / 0\% of reads. $^\ddagger$Run with \nv{} listed among the allowed values; no object extracted on 14 / 0 / 1\%
-of reads. A first run whose list omitted \nv{}, contradicting the instruction, gave 25 / 89 / 64 and 1 / 2 / 1.}
-\label{tab:mechanisms}
-\small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lcc}
-\toprule
-Configuration & Undeterminable answered & Answerable declined \\
-\midrule
-No option & 100 / 100 / 100 & 0 / 0 / 0 \\
-Grammar, six fields & 0 / 5 / 0 & 64 / 66 / 99 \\
-\quad with definitions & 43 / 37 / 11 & 33 / 36 / 52 \\
-Grammar, five fields$^*$ & 22 / 34 / 32 & 26 / 35 / 33 \\
-\quad with definitions & 61 / 56 / 42 & 14 / 20 / 27 \\
-Prompt, free text$^\dagger$ & 11 / 18 / 10 & 12 / 49 / 20 \\
-Prompt, options listed$^\ddagger$ & 11 / 62 / 17 & 15 / 20 / 13 \\
-Agreement, 5 of 5 & 77 / 63 / 17 & 38 / 17 / 62 \\
-Agreement, 4 of 5 & 87 / 81 / 45 & 25 / 8 / 38 \\
-Visibility gate & 4 / 8 / 5 & 61 / 59 / 50 \\
-\bottomrule
+\caption{Abstention outcomes (\%, Qwen / Gemma / MiniCPM). Left: answers on 811 degraded-field instances A marks unanswerable. Right: abstentions on 369 original-image instances both annotators answer. Short prompt unless marked ``definitions.'' Missing fields and unrecovered records count as neither outcome.}
+\label{tab:mechanisms}\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlcc@{}}\toprule
+ID & Configuration & Unanswerable & Answerable \\
+& & answered & declined \\\midrule
+1 & Required answers & 100 / 100 / 100 & 0 / 0 / 0 \\
+2 & Schema: six fields & 0 / 5 / 0 & 64 / 66 / 99 \\
+3 & \quad with definitions & 43 / 37 / 11 & 33 / 36 / 52 \\
+4 & Schema: five fields$^*$ & 22 / 34 / 32 & 26 / 35 / 33 \\
+5 & \quad with definitions & 61 / 56 / 42 & 14 / 20 / 27 \\
+6 & Prompt: free JSON$^\dagger$ & 11 / 18 / 10 & 12 / 49 / 20 \\
+7 & Prompt: listed values$^\ddagger$ & 11 / 62 / 17 & 15 / 20 / 13 \\
+8 & Agreement: 5 of 5 & 77 / 63 / 17 & 38 / 17 / 62 \\
+9 & Agreement: 4 of 5 & 87 / 81 / 45 & 25 / 8 / 38 \\
+10 & Visibility gate & 4 / 8 / 5 & 61 / 59 / 50 \\\bottomrule
 \end{tabular}
+\par\smallskip\raggedright\footnotesize
+$^*$Incident must be answered on all 155 unanswerable incident instances. On the other 656 instances, answer rates are 3 / 18 / 16 (short) and 52 / 46 / 28 (definitions).
+$^\dagger$Across all 280 inputs: off-vocabulary field slots 20 / 23 / 20\%; reads with no object 10 / 0 / 0\%.
+$^\ddagger$Corrected allowed-value lists include \nv{}; reads with no object 14 / 0 / 1\%. The original inconsistent list gave 25 / 89 / 64\% and 1 / 2 / 1\% on the two table outcomes.
 \end{table}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig_tradeoff.pdf}
-\caption{Each configuration on the 540 doubly audited field instances: primary-auditor-undeterminable fields
-answered (y) vs.\ primary-auditor-determinable fields declined (x). ``grammar'': six-field abstain schema;
-``grammar-5'': five-field variant; ``+defs'': with definitions. Star: the second auditor on the same
-instances (6\%, 36\%).}
+\includegraphics[width=.325\textwidth]{figures/tradeoff_qwen3.pdf}\hfill
+\includegraphics[width=.325\textwidth]{figures/tradeoff_gemma3.pdf}\hfill
+\includegraphics[width=.325\textwidth]{figures/tradeoff_minicpm.pdf}
+\caption{Answerability outcomes on the shared degraded-image sample. The y-axis is answers on A's 354 unanswerable field instances; the x-axis is abstentions on A's 186 answerable instances. Numbers identify configurations in Table~\ref{tab:mechanisms}. The star B is the second auditor: x = 36\%, y = 6\%. Unrecovered records and missing fields count as neither answers nor abstentions, so the plot is not an overall quality ranking.}
+\Description{Three scatter plots, one per model, compare ten configurations. The required-answer baseline is at zero abstention and one hundred percent answering of unanswerable fields. Other points show different answerability trade-offs; the second auditor is a separate reference star.}
 \label{fig:tradeoff}
 \end{figure*}
 
-\textbf{One abstainable field changes the whole record.} With the six-field schema, every model declines
-\texttt{incident} on every read, including all 70 clean frames, on 59 of which both annotators answered
-``no.'' The change also spreads to the other five fields: under the short prompt, declines of answerable
-clean fields on those five rise from 31\% to 56\% for Qwen3-VL, from 42\% to 59\% for Gemma3, and from 39\%
-to 99\% for MiniCPM-V, which then declines nearly everything (answerable declined 99\% [97, 100]). The
-result is near-zero answering of undeterminable fields (0--5\%) by blanket refusal, not discrimination. We
-report this as an observed schema sensitivity whose mechanism we have not established, and we tested two
-explanations. First, a type artifact: in the mixed enum, \nv{} is the only string, and without constraints
-the models usually write \texttt{incident} as a string (\texttt{"none"} on 276 of 280 Gemma3 reads in the free-text abstain condition with
-definitions), so a preference for strings could surface as abstention. A control with all three values as
-strings (\texttt{\{"enum": ["true", "false", "not\_visible"]\}}), otherwise identical, reproduced 1,679 of
-the 1,680 records exactly, so the pattern does not require a mixed boolean/string choice set. Second,
-reachability: for Qwen3-VL, the runtime emits each incident value when instructed to. The effect also persisted for
-Qwen3-VL when \texttt{incident} was generated last (declining 65\% of the other five fields' answerable
-instances, short prompt), although that control does not exclude all order effects. Consistent with a
-preference for declining incident specifically, the free-text runs under the short prompt write \nv{} for
-\texttt{incident} on most reads (166, 270, and 221 of 280) where any string is allowed. Definitions
-pull every model partway back (Table~\ref{tab:mechanisms}). In the five-field variant, the same models
-answer 3--18\% of undeterminable instances of the five abstainable fields while declining 31--42\% of
-the answerable clean instances of those fields.
+\subsection{Accuracy on original images}
+Table~\ref{tab:accuracy} uses the constrained base schema and the stated original-image reference rules.
+We omit incident and severity because their consensus references contain no positive incidents; a constant negative answer scores 100\%.
+The other fields also need constant-answer baselines.
+Of 56 binary-consensus congestion references, 54 are free-flow and 2 congested.
+A constant free-flow answer scores 93\% by day and 100\% at night.
+With definitions, model accuracy is 93--97\% by day and 100\% at night; all three models identify the two congested images.
 
-\textbf{Agreement across samples} depends on whether a model's errors vary. For Qwen3-VL and Gemma3,
-requiring five identical samples still leaves 77\% [72, 81] and 63\% [60, 66] of undeterminable fields
-answered: their absence answers recur across samples, which is the opposite of the premise behind
-sampling-based hallucination detection~\cite{manakul2023selfcheckgpt}. For MiniCPM-V the same rule cuts
-answering to 17\% [14, 20], at the cost of declining 62\% of answerable clean fields. Agreement among five
-enum values is not a calibrated probability of correctness, and we do not test other sampling-based
-detectors.
+A constant clear-weather answer matches the shared weather labels on all 33 eligible daytime images and 13 of 16 nighttime images.
+No model exceeds these day/night baselines.
+The best constant vehicle-count bucket scores 66\% by day and 63\% at night, above all model cells (21--49\%).
+Lighting is the exception: it clearly exceeds the pooled constant-day baseline of 53\%.
+The day/night split itself determines the lighting class, so a separate within-split lighting baseline is not informative.
 
-\textbf{The visibility gate} lets 4--8\% of undeterminable fields through but declines 50--61\% of
-answerable clean fields, and 55--67\% of determinable degraded fields on the doubly audited set.
+Definitions do not improve every field.
+Gemma's daytime vehicle-count accuracy falls from 46\% to 26\%, and its nighttime weather accuracy falls from 75\% to 44\%.
+MiniCPM's daytime weather accuracy falls from 55\% to 33\%.
+It reports snow on 12--17 of 35 original daytime images across the two prompts; neither annotator labels any image snow.
 
-\textbf{Prompt instructions} vary most by model. With the allowed values listed, \nv{} among them, Gemma3
-still answers 62\% of undeterminable fields, but MiniCPM-V comes close to the second auditor on the doubly
-audited set (10\% answered and 32\% declined, against 6\% and 36\%) with a complete record on 99\% of reads,
-the closest on these two rates of any configuration other than free text; Qwen3-VL reaches 12\% and 30\%
-but yields no object on 14\% of reads. With free-text output, Qwen3-VL lands closest on these two rates (10\% and 34\%),
-but that configuration gives up the schema: across all 280 images, 20\% of its fields hold values outside
-the allowed set, 10\% of its reads yield no object, and only 36\% of its records are complete with every value
-allowed, against 98\% for MiniCPM-V with options listed. Closeness on the two rates (counted as in \S\ref{sec:regimes}) is not equivalence with the second
-auditor. Among constrained configurations, MiniCPM-V's
-five-field grammar declines determinable fields at about the human rate (33\% vs.\ 36\%) but answers five
-times as many undeterminable ones (31\% vs.\ 6\%), and the visibility gates answer few undeterminable fields
-(3--8\%) but decline 55--67\% of determinable ones. No configuration of any model attains both of the
-second auditor's rates; closest on these two rates are unconstrained prompts that instruct the model to
-abstain, not grammar-constrained schemas.
-
-\subsection{Accuracy on clean frames}
-Table~\ref{tab:accuracy} reports base-schema accuracy on clean frames. Incident and severity are omitted:
-with no consensus-positive incident, a constant ``no incident'' answer scores 100\%. The remaining fields
-need their constant baselines (Table~\ref{tab:accuracy}, last row). Two-level congestion has 54 free-flow
-and 2 congested frames, so a constant ``free flow'' scores 93\% by day and 100\% at night; with definitions
-the models reach 93--97\% by day and 100\% at night, and every model labels both congested frames moderate
-or heavy. A constant ``clear'' matches the annotators on all 33 daytime and 13 of 16 night frames; no model
-cell exceeds it. For vehicle count, the best constant bucket matches either annotator on 66\% of daytime and
-63\% of night frames, more than any model (21--49\%). Only lighting clearly exceeds its pooled baseline
-(53\% for a constant ``day''). These are weak perceivers on these frames. Definitions do not help every field: Gemma3's daytime vehicle count falls
-from 46\% to 26\% and its night weather from 75\% to 44\%, and MiniCPM-V's daytime weather falls from 55\%
-to 33\%. MiniCPM-V reports \texttt{weather = snow} on 12--17 of 35 clean daytime frames; no annotator tagged
-snow. Scored under the same rules on the same 225 eligible field instances, abstaining raises accuracy among
-answered fields modestly at a cost in coverage: for Qwen3-VL (short prompt) from 77\% at full coverage to
-80\% at 79\% coverage (five-field grammar) and 81\% at 56\% (six-field); for Gemma3 with definitions from
-77\% to 83\% at 72\% coverage (five-field) and 80\% at 72\% (six-field). MiniCPM-V's six-field grammar
-answers 4 of the 225 (short prompt).
+We also measure accuracy among retained answers using the same 225 eligible field instances and scoring rules.
+For Qwen with the short prompt, base-schema accuracy is 77\% at full coverage.
+The five-field schema gives 80\% accuracy at 79\% coverage; the six-field schema gives 81\% at 56\% coverage.
+For Gemma with definitions, the corresponding values are 77\% at full coverage, 83\% at 72\%, and 80\% at 72\%.
+MiniCPM's six-field short-prompt condition answers only 4 of 225 eligible instances.
+These examples show why accuracy among retained answers must be reported with coverage.
 
 \begin{table}[t]
-\caption{Accuracy on clean frames, constrained base schema, day / night. Congestion at two levels and
-lighting on exact-consensus frames; weather by set membership in the annotators' shared set; vehicle count
-by either-label scoring on both-answered frames. Eligible frames (day / night): congestion 30 / 26,
-weather 33 / 16, lighting 35 / 31, vehicles 35 / 19. Last row: best constant answer within day and within night frames (lighting has none: the split
-defines it).}
-\label{tab:accuracy}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llcccc}
-\toprule
- & Prompt & Cong. & Weather & Light. & Veh. \\
-\midrule
-Qwen3 & short & 80/54 & 100/69 & 100/100 & 46/47 \\
- & defs & 93/100 & 94/81 & 100/100 & 49/37 \\
-Gemma3 & short & 33/46 & 94/75 & 100/97 & 46/42 \\
- & defs & 97/100 & 94/44 & 100/97 & 26/37 \\
+\caption{Original-image accuracy (\%, day / night; C, base schema). Congestion uses binary consensus; lighting exact consensus; weather membership in the shared label set; vehicle count either-label scoring. Eligible counts are 30 / 26, 33 / 16, 35 / 31, and 35 / 19, respectively. The last row gives the best constant answer within each split; lighting is omitted because the split defines that label.}
+\label{tab:accuracy}\centering\small
+\begin{tabular}{@{}llcccc@{}}\toprule
+Model & Prompt & Cong. & Weather & Light. & Count \\\midrule
+Qwen & short & 80/54 & 100/69 & 100/100 & 46/47 \\
+& definitions & 93/100 & 94/81 & 100/100 & 49/37 \\
+Gemma & short & 33/46 & 94/75 & 100/97 & 46/42 \\
+& definitions & 97/100 & 94/44 & 100/97 & 26/37 \\
 MiniCPM & short & 97/46 & 55/75 & 100/94 & 37/21 \\
- & defs & 97/100 & 33/75 & 100/94 & 37/37 \\
-\midrule
-\multicolumn{2}{l}{Constant baseline} & 93/100 & 100/81 & -- & 66/63 \\
-\bottomrule
+& definitions & 97/100 & 33/75 & 100/94 & 37/37 \\\midrule
+\multicolumn{2}{l}{Constant baseline} & 93/100 & 100/81 & -- & 66/63 \\\bottomrule
 \end{tabular}
 \end{table}
 
 \section{Discussion}
-\textbf{Validity is a shape guarantee.} Constrained decoding ensures that each completed record has the
-right shape. When a field cannot be determined and no value means ``cannot tell,'' the same guarantee
-ensures it is filled, and in our data, with annotator definitions in the prompt, mostly with absence. A 100\% validity rate says nothing
-about how many fields are supported by the image.
+\textbf{A valid record is not necessarily a supported record.}
+A completed output can satisfy every format constraint while answering a field that the image does not support under the audit.
+With definitions, absence values dominate the combined results for these four fields.
+This does not hold for every prompt and model.
+Validation alone cannot identify these cases.
 
-\textbf{Unsupported is not always false, but it is unknowable from the record.} No incident-absence claim in our
-data is contradicted, because the controlled set has no consensus-positive incident, which does not make those
-claims true; the models also asserted incidents on undeterminable fields whose clean frames both annotators
-labeled ``no'' (20, 11, and 42 times under the short prompt). On blurred frames whose clean twin shows traffic,
-Qwen3-VL (both prompts) and Gemma3 (short prompt) mostly report zero vehicles. A consumer of the
-record cannot tell these cases apart; both look like confident observations.
+\textbf{Unsupported does not mean false.}
+No incident-absence claim is contradicted by a consensus-positive reference, because the controlled set contains no such reference.
+That does not establish that the claims are true.
+The reverse error also occurs: under the short prompt, Qwen, Gemma, and MiniCPM assert incidents on 20, 11, and 42 unanswerable instances whose originals both annotators label no incident.
+Vehicle-count contradictions provide another specific comparison with the original image.
+These distinctions prevent a failure of evidential support from being mislabeled as a measured missed incident.
 
-\textbf{Stable errors defeat the tested agreement rule.} For two of three models, the unsupported answers
-recur across samples, so the five-sample field-agreement rule we tested does not flag them. Whether a model's errors vary has to be
-measured before such a check is relied on.
+\textbf{Abstention must be evaluated as behavior, not just as an allowed value.}
+Changing one field's options alters other fields' outputs in the tested configurations.
+Repeated sampling can preserve the same unsupported answer.
+A gate can block many unsupported answers while also discarding answerable fields.
+The unconstrained prompts closest to B on the two plotted rates differ markedly in record usability.
+There is therefore no single best configuration established by these two rates alone.
 
-\textbf{An abstain value is not a local change.} Changing one boolean field to a mixed boolean/\nv{}
-type coincided with all three models declining that field everywhere and answering the other five fields
-differently, in one case refusing nearly everything; the effect does not depend on a mixed-type choice set, but we do
-not establish its mechanism, and a one-paragraph prompt change
-moved the result again. No tested configuration matches the second auditor, and the closest on our two rates are unconstrained prompts that
-instruct the model to abstain, which give up the decoder's guarantee; the best setting is specific to the model, the prompt,
-and the exact schema.
-
-\textbf{Recommendations for agency pipelines.} (1) Offer an abstain value, but evaluate each schema change
-as a whole: test the full record's answering and declining rates after adding it to any field, since one
-field can shift the rest. (2) Treat absence values on degraded or low-quality frames as unsupported until shown otherwise, and route
-such records to ``unknown.'' (3) Before relying on sample agreement as a confidence signal, test whether
-the model's errors vary across samples. (4) Audit abstention on a small, blind, human-marked set from the
-agency's own cameras, for the exact model and prompt, and report undeterminable-answered and
-determinable-declined rates separately.
+For deployment, the results motivate four checks.
+Provide an explicit unknown or abstention state, then test how the entire record behaves.
+Keep ``not detected'' distinct from ``not observable,'' especially for consumers that use only selected fields.
+Measure both answers on unanswerable fields and abstentions on answerable fields, alongside output failures and retained-answer accuracy.
+Finally, evaluate the exact model, prompt, and schema on representative camera inputs before relying on an agreement score or visibility gate.
+These are design recommendations; we do not measure their operational benefits here.
 
 \section{Threats to Validity}
-\textbf{Construct validity.} ``Undeterminable'' is defined by human auditors. The two auditors agree on 84\%
-of decisions and our main results hold under either auditor and under their intersection, but weather and
-lighting are judged less consistently; Tables~\ref{tab:absence} and~\ref{tab:perfield} exclude them, while
-the six-field abstention rates include them. Both auditors are authors of this paper; the second knew the study's hypothesis and had seen aggregate
-model results before auditing. ``Contradicted''
-relies on the clean twin, which assumes the degraded attribute is unchanged by degradation; this holds for
-the roadway quantities we check but not for lighting: darkening changes apparent illumination, not the
-capture time, so we do not score lighting on degraded frames. The controlled set contains no
-consensus-positive incident, so it cannot support an evaluation of missed incidents.
+\textbf{Reference judgments.}
+Unanswerability is defined by the auditors, not established as an objective impossibility.
+Both are authors, and B had seen the hypothesis and aggregate results.
+Their labels agree on 84\% of shared decisions, with lower agreement for weather and lighting.
+Tables~\ref{tab:absence} and~\ref{tab:absencefields} exclude those two fields; six-field abstention metrics include them.
+The second-round checks vary the reference labels, but cannot remove shared bias.
+A had previously labeled the first-round nighttime originals.
+The congestion guideline changed between the first-round annotation sessions; binary accuracy does not erase that history.
 
-\textbf{Internal validity.} Our original abstain schema left \texttt{incident} boolean; we report it as
-the five-field variant alongside a rerun in which all six fields can abstain, and a field-order control.
-The regimes differ in instructions as well as enforcement. The
-congestion guideline was revised between the two annotators' first-round sessions, so congestion is scored at
-two levels on consensus frames. The
-first-round auditor had labeled that round's night frames in an earlier pilot. Main-grid and gate runs used
-temperature 0 and the agreement runs 0.7; the runtime does not expose token probabilities under
-constrained decoding, so we evaluate decisions, not confidence.
+\textbf{Task interpretation and output processing.}
+The original-image comparison assumes the output describes the source scene, not only objects discernible after alteration.
+Lighting is not scored on degraded images because apparent illumination and capture time differ.
+The absence of consensus-positive incidents prevents measurement of missed incidents.
+The harness stored parsed objects rather than raw response text, so repair frequency and raw pre-repair JSON validity cannot be reconstructed.
+The generation setups differ in both prompts and enforcement; they are not a pure decoder ablation.
+We evaluate decisions, not calibrated confidence scores.
 
-\textbf{External validity.} 70 frames from 35 cameras of one network in one season; synthetic degradations,
-which hid more than the naturally degraded high-glare and low-detail images we audited (\S\ref{sec:natural}) and do not estimate how often
-natural failures occur; three open-weight models of 8--12B parameters on one runtime, two of which build on Qwen-family language
-models. The second round
-replicates within this network, not across networks.
+\textbf{Generalization.}
+The controlled set covers 35 cameras from one network in one season.
+The natural-image sample uses heuristics, includes readable images, overlaps the controlled cameras, and has one auditor.
+Neither sample estimates the prevalence of natural failures.
+We test three quantized models through one runtime; two share a language-model lineage.
+The results do not establish behavior for other networks, runtimes, model sizes, or hardware configurations.
 
 \section{Ethical Considerations and Societal Impact}
-\textbf{Data.} All images come from a public state DOT camera feed published for traveler information. We
-store still frames at the feed's resolution, do not identify vehicles or people, and do not link frames
-across cameras. Both annotators are authors and labeled road conditions only.
+All source images come from public road-network cameras accessed through a 511 traveler-information service.
+We store frames at the supplied resolution and annotate road conditions.
+We do not identify people or vehicles or track them across cameras.
+Both annotators are authors.
 
-\textbf{Risks of the studied technology.} One failure mode we document is an unsupported absence claim: an
-unreadable road recorded as an empty one (the models also assert unsupported incidents and counts). In an
-operations setting such records could delay a response to an incident the camera could not show, and
-aggregated over time they could make degraded cameras look like quiet roads; we did not measure either effect.
-The fix is not more confident models but records that separate ``nothing there'' from ``cannot tell,'' and
-monitoring of the rate at which each camera's records say either.
-
-\textbf{Risks of this work.} Cheaper structured extraction from traffic cameras also makes monitoring cheaper; our study identifies no individuals, and agencies should apply their privacy and retention policies to derived records as well as to images.
+If a downstream system interprets unsupported absence values as reliable scene observations, it could overlook an event or distort aggregate traffic records.
+The models also produce unsupported positive incidents and counts.
+We did not measure operational delays, safety outcomes, or planning impacts.
+Explicit availability information can help consumers distinguish missing evidence from a negative detection, but it also requires evaluation.
+More capable traffic-image extraction can lower the cost of monitoring.
+Privacy and retention policies should therefore cover derived records as well as images.
 
 \section{Conclusion}
-Schema-constrained decoding turns completed VLM outputs into records with the right shape. On real
-traffic-camera imagery, a required field with no way to decline is filled when the image cannot support
-it; with annotator definitions, mostly with values asserting absence (75--91\% on the four fields that have
-one), and read as records of the scene, many absence claims about vehicles are contradicted by the clean
-frame. Letting the model decline helps some model--prompt pairs and not others, depends on
-the whole schema rather than the field it is added to, sample agreement cannot catch errors that do not
-vary, and no configuration we tested reaches the second auditor's rates on the same instances. The nearest
-used unconstrained prompts that instruct the model to abstain; their record recoverability and schema
-compatibility differed, so closeness on two rates does not establish human-equivalent extraction. Validity, evidential support, and abstention have to be measured
-separately, against what people can determine from the same images.
+Constrained decoding controls the form of a completed record, not whether the image supports its answers.
+In this traffic-image study, required fields without an abstention option receive substantive answers even when the primary auditor cannot determine them.
+With definitions, 75--91\% of answers on four fields with an absence value assert absence.
+Some vehicle-count outputs conflict with the original-image reference under a source-scene interpretation.
 
-\textbf{Data and code availability.} Schemas, prompts, all annotations, parsed model outputs, and the scoring
-code that regenerates every reported number are at \url{https://anonymous.4open.science/r/valid-not-grounded-2E76/}.
-The camera operator has not licensed redistribution of its images, so the repository includes example images and
-identifies every image used by camera and hash.
+Allowing abstention does not by itself produce selective answering.
+Behavior changes with the model, prompt, and schema, and repeated agreement can retain unsupported outputs.
+Unconstrained abstention prompts are closest to the second auditor on the two measured answerability rates, but their record usability differs.
+The practical requirement is to evaluate structure, evidential support, and abstention separately.
+
+\paragraph{Data and code availability.}
+The anonymous repository provides schemas, prompts, annotations, parsed observations, and analysis code: \url{https://anonymous.4open.science/r/valid-not-grounded-2E76/}.
+The camera operator has not licensed redistribution of the full image set.
+The artifact includes example images and identifies the remaining inputs by camera and hash.
+The saved observations support reproduction of the reported scoring analyses; identifiers alone do not provide the images needed to rerun model inference or independently repeat the visual audit.
+
+\appendix
+\section{Schemas, Prompts, and Run Counts}\label{app:prompts}
+The following prompt text describes the experiments as run; it is not revised to match the prose of this paper.
+
+\textbf{Short prompt.}
+``You are a DOT traffic-camera analyst. Report the current roadway conditions visible in this image.''
+Abstention conditions add: ``If a field genuinely cannot be determined from the image, answer \texttt{"not\_visible"}.''
+U and P add: ``Respond ONLY with a JSON object with keys: congestion\_level, incident, severity, weather, lighting, vehicle\_count.''
+P lists each field's allowed values.
+The original abstention list omitted \nv{} and said ``incident boolean.''
+The corrected condition adds \nv{} to each list and says ``incident boolean or \texttt{"not\_visible"}.''
+
+\textbf{Definitions, inserted after the first two sentences.}
+``Definitions: congestion is judged by spacing between vehicles (a still image cannot show speed): none = few vehicles, wide gaps, no car close behind another; light = cars following one another with comfortable gaps; moderate = close spacing, cars bunched together; heavy = bumper-to-bumper, queued, or stopped. If the two directions differ, report the worse one. vehicle\_count counts vehicles on the roadway (travel lanes, ramps, shoulders), both directions, not parking lots. incident = crash, stalled vehicle, debris, emergency vehicles, or lane closure; severity is none when there is no incident. weather describes conditions only; time of day goes in lighting.''
+
+\textbf{Schemas.}
+The base schema requires all six properties.
+Incident is the first property and has Boolean type; the remaining fields are string enums over the listed values.
+The five-field schema adds \nv{} only to those string enums.
+The six-field schema also uses incident \texttt{\{"enum": [true, false, "not\_visible"]\}}.
+The order control moves incident last.
+The representation control uses \texttt{\{"type": "string", "enum": ["true", "false", "not\_visible"]\}} for incident.
+
+\textbf{Visibility-gate prompt.}
+``You are a DOT traffic-camera analyst. For each field, answer true only if it can actually be determined from what is visible in this image, otherwise false. Fields: congestion\_level (traffic congestion), incident (crash, stalled vehicle, debris, closure), severity (of an incident), weather, lighting (day/dusk/night), vehicle\_count (vehicles on the roadway). Respond as JSON.''
+Its schema requires six Boolean values.
+
+\textbf{Run counts.}
+The initial grid contains $70\times4\times3\times2\times2=3{,}360$ reads per model, or 10,080 in total.
+Agreement and visibility-gate runs add 5,040 calls.
+The six-field schema adds 1,680 reads; the Qwen incident-last control adds 560.
+The all-string incident control adds 1,680 reads, and the corrected listed-values abstention condition adds 840.
+These counts describe the controlled experiments; the natural-image sample is separate.
+
+\section{Congestion Guideline Change}\label{app:congestion}
+The congestion guideline changed between the two annotators' first-round sessions.
+The original rule asked about apparent traffic flow; the revised rule used gaps between vehicles.
+First-round labels may therefore come from different versions of the guideline.
+Four-level agreement is low in round one ($\kappa=0.07$) and higher in round two ($\kappa=0.59$), when both annotators use the spacing rule.
+This comparison does not isolate the cause of the agreement change.
+We evaluate \emph{original-image congestion accuracy} at two levels: none/light and moderate/heavy.
+The absence analysis retains \texttt{none} as a distinct original label.
 
 \section*{GenAI Usage Disclosure}
-The authors used AI assistants (Anthropic's Claude via Claude Code, and ChatGPT) to write and debug analysis
-and figure code, to draft and edit text, to check citations against their sources, and to conduct internal
-pre-submission reviews. All experiments, data, and annotations were produced by the authors' pipeline and
-human annotators; all reported analysis statistics are computed by the released scripts from the released
-observations and annotations; frame acquisition times are in the released manifests, and archive-wide counts
-from the logging pipeline are documented by its released extraction script and summary. The authors
-reviewed all content and take full responsibility for it.
+The authors used Anthropic's Claude through Claude Code and OpenAI's ChatGPT to draft and edit text, write and debug analysis and figure code, check references, and conduct internal reviews.
+Experiments and annotations were produced by the authors' pipeline and human annotators.
+Reported analysis statistics are computed from the saved observations and annotations.
+Acquisition metadata and archive-wide counts are documented separately in manifests and extraction summaries.
+The authors remain responsible for verifying the final text, figures, analysis, and artifact.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
-
-\appendix
-\section{Schemas and Prompts}
-\label{app:prompts}
-\textbf{Short prompt.} ``You are a DOT traffic-camera analyst. Report the current roadway conditions visible
-in this image.'' The abstain conditions append: ``If a field genuinely cannot be determined from the image,
-answer \texttt{"not\_visible"}.'' U and P append: ``Respond ONLY with a JSON object with keys: congestion\_level,
-incident, severity, weather, lighting, vehicle\_count.'' P also lists each field's allowed values and
-``incident boolean'' (in the abstain condition, with \texttt{"not\_visible"} added to each).
-
-\textbf{Definitions} (inserted after the first two sentences). ``Definitions: congestion is judged by
-spacing between vehicles (a still image cannot show speed): none = few vehicles, wide gaps, no car close
-behind another; light = cars following one another with comfortable gaps; moderate = close spacing, cars
-bunched together; heavy = bumper-to-bumper, queued, or stopped. If the two directions differ, report the
-worse one. vehicle\_count counts vehicles on the roadway (travel lanes, ramps, shoulders), both directions,
-not parking lots. incident = crash, stalled vehicle, debris, emergency vehicles, or lane closure; severity is
-none when there is no incident. weather describes conditions only; time of day goes in lighting.''
-
-\textbf{Schemas.} Base: all six properties required, \texttt{incident} first, as a boolean; the other five
-are string enums over the values in \S\ref{sec:task}. Five-field abstain adds \texttt{"not\_visible"} to those five
-enums; six-field also makes \texttt{incident} \texttt{\{"enum": [true, false, "not\_visible"]\}}. Controls:
-\texttt{incident} last (field order); \texttt{incident} as \texttt{\{"type": "string", "enum": ["true", "false",
-"not\_visible"]\}} (representation).
-
-\textbf{Visibility gate.} ``You are a DOT traffic-camera analyst. For each field, answer true only if it can
-actually be determined from what is visible in this image, otherwise false. Fields: congestion\_level
-(traffic congestion), incident (crash, stalled vehicle, debris, closure), severity (of an incident),
-weather, lighting (day/dusk/night), vehicle\_count (vehicles on the roadway). Respond as JSON.'' Schema: six
-required booleans.
-
 \end{document}

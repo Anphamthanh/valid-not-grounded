@@ -101,8 +101,7 @@ def fig_tradeoff():
             dx, dy, ha = OFFSET.get((key, mech), (3, 2, "left"))
             ax.annotate(SHORT[mech], (r, h), xytext=(dx, dy), textcoords="offset points", fontsize=5.6, color=INK, ha=ha)
         ax.scatter(*hum, s=70, marker="*", color=ORANGE, edgecolor="white", linewidth=0.7, zorder=4)
-        if key == "qwen3":  # label once; the caption explains the star
-            ax.annotate("second auditor", hum, xytext=(4, -9), textcoords="offset points", fontsize=5.8, color=INK2, ha="left")
+        # the star is the second auditor; identified in the caption, not labeled in the plot
         ax.set_title(name, fontsize=7, color=INK, pad=3)
         ax.set_xlim(0, 100); ax.set_ylim(-4, 100)
         ax.xaxis.grid(True, color=GRID, linewidth=0.6); ax.yaxis.grid(True, color=GRID, linewidth=0.6)
@@ -114,7 +113,33 @@ def fig_tradeoff():
     plt.close(fig)
 
 
+def fig_tradeoff_panels():
+    """Figure 3 as redrawn in the Nov 7 external review: one panel per model, configurations numbered as in Table 6,
+    the required-answer baseline (1) at (0, 100), and auditor B as a star. Same data as fig_tradeoff."""
+    data = json.load(open(os.path.join(DATA, "v4_doubly_audited.json")))
+    human = json.load(open(os.path.join(DATA, "v4_analysis.json")))["human_vs_human"]["ref_A"]
+    hx, hy = human["B_declines_A_visible"], human["B_answers_A_hidden"]
+    configs = [(2, "grammar"), (3, "grammar, definitions"), (4, "grammar, 5 fields"), (5, "grammar, 5 fields, definitions"),
+               (6, "prompt, free text"), (7, "prompt, options listed (fixed)"), (8, "agreement 5 of 5"), (9, "agreement 4 of 5"),
+               (10, "visibility check")]
+    titles = {"qwen3": "Qwen3-VL-8B", "gemma3": "Gemma3-12B", "minicpm": "MiniCPM-V 2.6"}
+    offsets = {("qwen3", 6): (5, 5), ("qwen3", 7): (-11, 5), ("qwen3", 10): (-12, 5), ("qwen3", 2): (-10, 5), ("gemma3", 7): (5, 5),
+               ("gemma3", 8): (-11, -9), ("minicpm", 6): (-11, -10), ("minicpm", 7): (-11, 5), ("minicpm", 10): (5, -9), ("minicpm", 2): (-10, 5)}
+    for model, title in titles.items():
+        pts = [(1, 0., 100.)] + [(n, data[model][key]["all"][1], data[model][key]["all"][0]) for n, key in configs]
+        fig, ax = plt.subplots(figsize=(3.2, 3.))
+        ax.scatter([p[1] for p in pts], [p[2] for p in pts], s=30)
+        for n, x, y in pts:
+            ax.annotate(str(n), (x, y), xytext=offsets.get((model, n), (5, 4)), textcoords="offset points", fontsize=9)
+        ax.scatter([hx], [hy], marker="*", s=120); ax.annotate("B", (hx, hy), xytext=(5, -10), textcoords="offset points", fontsize=9)
+        ax.set_title(title, fontsize=11); ax.set_xlim(-5, 105); ax.set_ylim(-6, 107)
+        ax.set_xticks(range(0, 101, 20)); ax.set_yticks(range(0, 101, 20))
+        ax.set_xlabel("Answerable fields declined (%)", fontsize=9); ax.set_ylabel("Unanswerable fields answered (%)", fontsize=9)
+        ax.grid(True, alpha=.3); ax.set_axisbelow(True); fig.tight_layout()
+        fig.savefig(os.path.join(OUT, f"tradeoff_{model}.pdf")); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_falsezero(); fig_tradeoff()
+    fig_falsezero(); fig_tradeoff(); fig_tradeoff_panels()
     print("figures ->", OUT)
