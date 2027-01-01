@@ -1,5 +1,9 @@
 # Artifact: "When Valid Is Not Grounded"
 
+An Pham, Alexia Martinez, Chao Huang, and Chenyu Wang. *When Valid Is Not Grounded: Unsupported Absence Claims and
+Abstention in Schema-Constrained Traffic-Image Extraction.* Accepted at ACM TRUST 2027. `paper/` holds the version
+submitted for review.
+
 Everything needed to check the paper: exact schemas and prompts, all human annotations (pseudonymized), every
 parsed model output, and the scoring code. The camera images come from a public state DOT feed whose operator has
 not licensed redistribution, so only a few examples are included; `data/image_manifest.csv` identifies every image
@@ -85,3 +89,8 @@ python3 p1_v4_figures.py ../data ../figures_out                       # Figures 
 - Two of the three models build on Qwen-family language models.
 - The six-field schema effect is reported, not explained; it does not require a mixed-type choice set, and it persisted under one alternative field order (Qwen only).
 - The deployed-pipeline records are 1,376 repeats of one placeholder image; they show what the record format loses, not a model error.
+
+## License
+
+Code: MIT. Annotations, model outputs and other data: CC BY 4.0. Camera images and the paper are not covered by either
+license. See `LICENSE`.
